@@ -154,3 +154,40 @@ MongoDB queries are automatically filtered using the request context:
 db.applications.find({ "tenantId": "tenant-ssr-industries" })
 ```
 This partition logic ensures client data isolation across the entire platform.
+
+
+----
+
+
+To deploy the **IntelliCredit Risk Engine** backend on **Render**, you should set it up as a **Web Service**. Here are the exact configurations and settings to apply in the Render dashboard:
+
+### 1. Create a New Web Service
+1. Log in to [Render](https://dashboard.render.com/).
+2. Click **New +** and select **Web Service**.
+3. Connect your GitHub repository (`TheOrionGD/IntelliCredit-RiskEngine`).
+
+### 2. Configure Service Settings
+Under the settings form, configure the following values:
+
+| Field | Configuration Value |
+| :--- | :--- |
+| **Name** | `intellicredit-backend` |
+| **Language / Runtime** | `Node` |
+| **Branch** | `main` |
+| **Region** | Select a region close to your MongoDB database (e.g., `Singapore` or `Oregon`) |
+| **Build Command** | `npm install` |
+| **Start Command** | `npx tsx server.ts` |
+
+> [!NOTE]
+> Since the project uses the `tsx` package to execute TypeScript directly without compiling to JS, the start command `npx tsx server.ts` is the most direct and stable choice for Node environments on Render.
+
+---
+
+### 3. Add Environment Variables
+Scroll down to the **Environment Variables** section and add the following keys from your `.env` configuration:
+
+1. **`MONGODB_URI`**: (Required) Your MongoDB connection string.
+2. **`GROQ_API_KEY`**: (Required) Your Groq key for LLM-based parsing and analysis.
+3. **`GEMINI_API_KEY`**: (Required) Your Google Gemini API key.
+4. **`VITE_FIREBASE_API_KEY`**: (Required) Firebase configuration key used by the sync API.
+5. **`PORT`**: Render binds to the port automatically, but you can explicitly specify `3466` to match local API configs.
