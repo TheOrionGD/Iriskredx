@@ -1,10 +1,33 @@
-# IntelliCredit — Multi-Tenant AI Credit Risk Decisioning Engine
+<div align="center">
+  <img src="./assests/logo.png" alt="IntelliCredit Logo" width="560" height="315" style="aspect-ratio: 16/9; object-fit: contain;" />
+</div>
 
-![System Status](https://img.shields.io/badge/System_Status-Active_Production-869E2F?style=for-the-badge&logo=statuspage&logoColor=E5E9DE&color=869E2F)
-![Frontend](https://img.shields.io/badge/Frontend-React_19_TypeScript-5F6F50?style=for-the-badge&logo=react&logoColor=E5E9DE&color=5F6F50)
-![Database](https://img.shields.io/badge/Database-MongoDB_Atlas-1C2B1A?style=for-the-badge&logo=mongodb&logoColor=E5E9DE&color=1C2B1A)
-![AI-Engine](https://img.shields.io/badge/AI_Services-Llama_3.3_&_Gemini-869E2F?style=for-the-badge&logo=google&logoColor=E5E9DE&color=869E2F)
-![Security](https://img.shields.io/badge/Security-AES_256_Encryption-5F6F50?style=for-the-badge&logo=esotericsoftware&logoColor=E5E9DE&color=5F6F50)
+---
+
+[![System Status](https://img.shields.io/badge/System_Status-Active_Production-869E2F?style=for-the-badge&logo=statuspage&logoColor=E5E9DE)](https://intellicredit.vercel.app/)
+[![Vercel Deployment](https://img.shields.io/badge/Deployment-Live_Vercel-38B2AC?style=for-the-badge&logo=vercel&logoColor=white)](https://intellicredit.vercel.app/)
+![TypeScript](https://img.shields.io/badge/Language-TypeScript_5.8-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
+![JavaScript](https://img.shields.io/badge/Language-JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+![React](https://img.shields.io/badge/Frontend-React_19-61DAFB?style=for-the-badge&logo=react&logoColor=white)
+![Node.js](https://img.shields.io/badge/Backend-Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
+![Express](https://img.shields.io/badge/Framework-Express-000000?style=for-the-badge&logo=express&logoColor=white)
+![MongoDB](https://img.shields.io/badge/Database-MongoDB_Atlas-47A248?style=for-the-badge&logo=mongodb&logoColor=white)
+![SQLite](https://img.shields.io/badge/Database-SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white)
+![Firebase](https://img.shields.io/badge/Auth-Firebase-FFCA28?style=for-the-badge&logo=firebase&logoColor=black)
+![Tailwind CSS](https://img.shields.io/badge/CSS-Tailwind-38B2AC?style=for-the-badge&logo=tailwindcss&logoColor=white)
+![HTML5](https://img.shields.io/badge/Markup-HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/Style-CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
+![Vite](https://img.shields.io/badge/Bundler-Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)
+![Framer Motion](https://img.shields.io/badge/Animation-Motion-0055FF?style=for-the-badge&logo=framer&logoColor=white)
+![Three.js](https://img.shields.io/badge/Graphics-Three.js-000000?style=for-the-badge&logo=threedotjs&logoColor=white)
+![Recharts](https://img.shields.io/badge/Charts-Recharts-22B5BF?style=for-the-badge&logo=react&logoColor=white)
+![AI Models](https://img.shields.io/badge/AI_Services-Gemini_3.5_/_LLaMA_3.3-869E2F?style=for-the-badge&logo=googlegemini&logoColor=white)
+![Security](https://img.shields.io/badge/Security-AES_256_/_TLS_1.3-5F6F50?style=for-the-badge&logo=simpleanalytics&logoColor=white)
+![Git](https://img.shields.io/badge/Version_Control-Git-F05032?style=for-the-badge&logo=git&logoColor=white)
+<br />
+[![Girijesh26](https://img.shields.io/badge/Contributor-Girijesh26-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Girijesh26)
+[![TheOrionGD](https://img.shields.io/badge/Contributor-TheOrionGD-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/TheOrionGD)
+[![GRISH-SWIZZ](https://img.shields.io/badge/Contributor-GRISH--SWIZZ-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/GRISH-SWIZZ)
 
 ---
 
@@ -930,9 +953,12 @@ Corporate credit analysis is often slow and manual. Analysts frequently spend we
 ### Who We Are
 IntelliCredit is developed by **Team Swizztek**, a group of computer science engineers focused on building intelligent financial systems:
 
-* **Girijesh R** — AI/ML Engineering
-* **Godfrey T R** — Full-Stack Architecture
-* **Grish Narayanan S** — Systems & Data Engineering
+* **Girijesh R** — AI/ML Engineering  
+  [![Girijesh26](https://img.shields.io/badge/Girijesh26-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/Girijesh26)
+* **Godfrey T R** — Full-Stack Architecture  
+  [![TheOrionGD](https://img.shields.io/badge/TheOrionGD-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/TheOrionGD)
+* **Grish Narayanan S** — Systems & Data Engineering  
+  [![GRISH-SWIZZ](https://img.shields.io/badge/GRISH--SWIZZ-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/GRISH-SWIZZ)
 
 ### Challenges Faced
 * **Real-time Pipeline Synchronization:** Managing the response times of multiple data sources while processing the 10 analysis models concurrently.
