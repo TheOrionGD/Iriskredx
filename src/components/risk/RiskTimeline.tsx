@@ -2,9 +2,14 @@ import React from 'react';
 import { motion } from 'motion/react';
 import { Clock, AlertCircle, CheckCircle2, Info, ArrowDownRight, ArrowUpRight } from 'lucide-react';
 import { TimelineEvent, cn } from '../../types';
-import { mockTimelineEvents } from '../../data/mockData';
 
-export const RiskTimeline: React.FC = () => {
+interface RiskTimelineProps {
+  events?: TimelineEvent[];
+}
+
+export const RiskTimeline: React.FC<RiskTimelineProps> = ({ events }) => {
+  const displayEvents = events || [];
+
   return (
     <div className="space-y-6">
       <h2 className="text-xl font-bold flex items-center gap-2">
@@ -13,9 +18,9 @@ export const RiskTimeline: React.FC = () => {
       </h2>
       
       <div className="relative pl-8 space-y-8 before:absolute before:left-[15px] before:top-2 before:bottom-2 before:w-0.5 before:bg-forest-text/10">
-        {mockTimelineEvents.map((event, i) => (
+        {displayEvents.map((event, i) => (
           <motion.div 
-            key={event.id}
+            key={event.id || i}
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: i * 0.1 }}

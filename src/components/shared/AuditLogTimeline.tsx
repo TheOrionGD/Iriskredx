@@ -43,7 +43,7 @@ export const AuditLogTimeline: React.FC<AuditLogTimelineProps> = ({ events }) =>
         
         {events.map((event, index) => (
           <motion.div 
-            key={event.id}
+            key={event.id || (event as any)._id || index}
             initial={{ opacity: 0, x: -10 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: index * 0.1 }}

@@ -65,7 +65,7 @@ export const SystemLoader: React.FC<SystemLoaderProps> = ({ onComplete }) => {
             className="rounded-full overflow-hidden"
           >
             <img 
-              src="assets/logo.png" 
+              src="/logo.png" 
               alt="IntelliCredit Logo" 
               className="w-24 h-24 object-contain"
               onError={(e) => {

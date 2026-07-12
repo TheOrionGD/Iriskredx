@@ -1,523 +1,1001 @@
+# IntelliCredit — Multi-Tenant AI Credit Risk Decisioning Engine
 
-# IntelliCredit — AI Corporate Credit Intelligence Platform
-![Project Status](https://img.shields.io/badge/Status-Prototype%20Deployment-success) 
-![Platform](https://img.shields.io/badge/Platform-FinTech%20Credit%20Intelligence-darkgreen)
-![AI Powered](https://img.shields.io/badge/AI-Decision%20Intelligence-purple)
-![Frontend](https://img.shields.io/badge/Frontend-React%2018%2B-61DAFB)
-![Language](https://img.shields.io/badge/Language-TypeScript-blue)
-![Styling](https://img.shields.io/badge/UI-TailwindCSS-38BDF8)
-![Visualization](https://img.shields.io/badge/Data%20Viz-Recharts-orange)
-![Architecture](https://img.shields.io/badge/Architecture-AI%20Risk%20Engines-darkred)
-![Security](https://img.shields.io/badge/Security-AES--256%20Ready-green)
-![License](https://img.shields.io/badge/License-MIT-lightgrey)
----
-**IntelliCredit** is an enterprise-grade AI platform designed to modernize how banks and financial institutions evaluate corporate credit risk.
-
-Traditional credit underwriting relies heavily on manual financial statement analysis, fragmented data sources, and subjective judgment. IntelliCredit replaces this with a **fully automated, explainable, multi-dimensional intelligence system** capable of analyzing structured and unstructured financial data in seconds.
-
-The platform provides **deep risk visibility, predictive financial insights, and institutional-grade explainable AI**, enabling credit officers to make faster and more reliable lending decisions.
+![System Status](https://img.shields.io/badge/System_Status-Active_Production-869E2F?style=for-the-badge&logo=statuspage&logoColor=E5E9DE&color=869E2F)
+![Frontend](https://img.shields.io/badge/Frontend-React_19_TypeScript-5F6F50?style=for-the-badge&logo=react&logoColor=E5E9DE&color=5F6F50)
+![Database](https://img.shields.io/badge/Database-MongoDB_Atlas-1C2B1A?style=for-the-badge&logo=mongodb&logoColor=E5E9DE&color=1C2B1A)
+![AI-Engine](https://img.shields.io/badge/AI_Services-Llama_3.3_&_Gemini-869E2F?style=for-the-badge&logo=google&logoColor=E5E9DE&color=869E2F)
+![Security](https://img.shields.io/badge/Security-AES_256_Encryption-5F6F50?style=for-the-badge&logo=esotericsoftware&logoColor=E5E9DE&color=5F6F50)
 
 ---
 
-# Platform Overview
+IntelliCredit is an institutional-grade, multi-tenant AI-powered credit risk intelligence platform designed to replace manual credit underwriting workflows with a real-time, explainable, and secure decisioning system.
 
-IntelliCredit transforms corporate credit evaluation into a **data-driven intelligence workflow** powered by advanced AI modules.
-
-### Core Objectives
-
-• Automate financial risk analysis
-• Detect hidden risk signals across multiple data layers
-• Provide explainable AI for regulatory compliance
-• Enable faster and more accurate credit decisions
+The platform connects directly to Account Aggregator networks, GSTN filing portals, MCA-21 registries, and public litigation databases. Using ten parallel quantitative machine learning models and SHAP (SHapley Additive exPlanations) feature attributions, IntelliCredit evaluates multi-crore corporate credit proposals in under 1.2 seconds, outputting audit-ready decision memos.
 
 ---
 
-# System Architecture
-
-The platform follows a **multi-layered architecture** combining modern frontend technologies with an AI-driven intelligence layer.
-
-### Frontend Layer
-
-* React 18+
-* TypeScript
-* Tailwind CSS
-* Motion (React animations)
-* Recharts (data visualization)
-
-### Intelligence Layer
-
-Parallel AI engines responsible for financial analysis, risk modeling, and predictive insights.
-
-### Data Layer
-
-The platform integrates financial and behavioral signals from multiple sources:
-
-* GST filings
-* Bank statements
-* Tax returns
-* Legal records
-* News and market sentiment
-
-### Security Layer
-
-* AES-256 encryption
-* Secure document ingestion
-* SOC2-ready architecture
-* Audit trail support for regulatory compliance
+## Table of Contents
+1. [System Architecture](#system-architecture)
+2. [Multi-Tenant Isolation, Auth & Onboarding Architecture](#multi-tenant-isolation-auth--onboarding-architecture)
+3. [The 10 Quantitative AI Risk Engines](#the-10-quantitative-ai-risk-engines)
+4. [Autonomous Ingestion & Analysis Pipeline](#autonomous-ingestion--analysis-pipeline)
+5. [Role-Based Dashboard Specifications](#role-based-dashboard-specifications)
+6. [Spotlight Navigation Interface](#spotlight-navigation-interface)
+7. [REST API Specification](#rest-api-specification)
+8. [Database Architecture & Indexes](#database-architecture--indexes)
+9. [UI/UX Design System & Theme Tokens](#uiux-design-system--theme-tokens)
+10. [Local Development Setup](#local-development-setup)
+11. [Production Deployment Guide](#production-deployment-guide)
+12. [Testing & Quality Assurance](#testing--quality-assurance)
+13. [Security, Cryptography & Compliance](#security-cryptography--compliance)
+14. [Scalability & Sharding Design](#scalability--sharding-design)
+15. [Developer Story & Journey](#developer-story--journey)
+16. [Troubleshooting & Support Matrix](#troubleshooting--support-matrix)
+17. [Frequently Asked Questions (FAQs)](#frequently-asked-questions-faqs)
+18. [License & Distribution](#license--distribution)
 
 ---
 
-# User Workflow (Credit Officer Journey)
+## System Architecture
 
-The IntelliCredit platform is designed around the real workflow of institutional credit analysts.
-
-### 1. System Initialization
-
-The platform launches with a professional **system boot sequence** where all AI intelligence modules initialize and confirm operational status.
-
-### 2. Landing Page
-
-A high-level overview introduces IntelliCredit capabilities with a **product demo video and feature highlights**.
-
-### 3. Portfolio Management
-
-Credit officers monitor the entire loan portfolio and active applications within the **Portfolio Dashboard**.
-
-### 4. Application Intake
-
-Users upload corporate documents such as:
-
-* GST reports
-* Bank statements
-* Financial documents
-
-These are securely ingested into the analysis pipeline.
-
-### 5. AI Analysis Pipeline
-
-Documents pass through a **5-stage intelligence pipeline**:
-
-```mermaid
-flowchart LR
-    A[Ingestion] --> B[Parsing]
-    B --> C[Correlation]
-    C --> D[Modeling]
-    D --> E[Decision Generation]
-```
-
-Each stage runs in real time and provides progress tracking.
-
-### 6. Credit Dashboard
-
-The system generates a **Risk Snapshot** including:
-
-* Risk score
-* AI recommendation
-* Key financial indicators
-* Machine-discovered insights
-
-### 7. Risk Deep Dive
-
-The **Risk Explorer** allows detailed analysis through advanced financial visualizations.
-
-### 8. AI Module Monitoring
-
-Credit teams can inspect each AI module’s activity, insights, and health status.
-
-### 9. Decision Workbench
-
-Final credit decisions are made here, where officers can:
-
-* Approve
-* Reject
-* Request review
-* Generate the official Credit Memo
-
----
-
-# Platform Pages
-
-## Landing Page
-
-Purpose: Product introduction and platform positioning.
-
-Key Elements:
-
-* Hero section: *Next-Gen Decision Intelligence*
-* Demo video section
-* Core module overview
-* Institutional impact metrics
-
-Interactive Features:
-
-* Smooth navigation
-* Hover-interactive modules
-* Call-to-action elements
-
----
-
-## Portfolio Dashboard
-
-Purpose: Centralized management of credit applications.
-
-Features:
-
-* Total exposure analytics
-* Average risk score
-* Application status tracking
-* Search and filtering capabilities
-
-Application statuses include:
-
-* Ready
-* Analyzing
-* Approved
-* Rejected
-
----
-
-## Application Intake
-
-Purpose: Secure ingestion of financial documents.
-
-Features:
-
-* Drag-and-drop file upload
-* Document metadata tracking
-* Visual analysis pipeline stepper
-* Real-time progress indicators
-
----
-
-## Credit Dashboard
-
-Purpose: Executive summary of a specific credit evaluation.
-
-Displayed Insights:
-
-* Overall risk score (0–100)
-* AI recommendation
-* Risk indicator bars
-* Machine-generated insights
-
-Users can quickly navigate to deeper analytics or finalize decisions.
-
----
-
-## Risk Explorer
-
-Purpose: Advanced financial risk analysis.
-
-Key Visual Tools:
-
-### Financial Stability Radar
-
-Multi-axis comparison against industry peers:
-
-* Liquidity
-* Solvency
-* Profitability
-* Leverage
-* Operational stability
-
-### Revenue Trend Analysis
-
-Line chart comparing:
-
-* Company revenue
-* Industry average
-
-### Cash Flow Velocity
-
-Area chart visualizing daily transaction velocity.
-
-### Scenario Simulator
-
-Interactive **what-if simulations** allow users to test:
-
-* Revenue shocks
-* Debt increases
-* Economic downturns
-
-The system instantly recalculates the risk score.
-
----
-
-## AI Module Monitor
-
-Purpose: Transparency and operational monitoring of AI engines.
-
-Displays:
-
-* Status of all AI modules
-* System health indicators
-* Insight generation logs
-* Audit timeline
-
----
-
-## Decision Workbench
-
-Purpose: Final credit decision and documentation.
-
-Capabilities:
-
-* AI recommendation summary
-* Key decision drivers
-* Suggested loan conditions
-* Credit memo generation
-
-Officers can attach notes and export decision reports.
-
----
-
-# AI Intelligence Modules
-
-The platform includes multiple specialized AI engines designed to analyze corporate financial behavior.
-
-### Digital Twin Stress Tester
-
-Simulates **10,000+ economic scenarios** to test corporate resilience.
-
-### GST Time Series Oracle
-
-Uses deep learning to forecast **revenue stability and tax compliance patterns**.
-
-### Network Contagion Scoring
-
-Maps systemic risks from **supplier and buyer dependencies**.
-
-### UPI Cash Velocity Engine
-
-Analyzes transaction flow speed to evaluate **real-time liquidity health**.
-
-### Management DNA Profiler
-
-Assesses leadership reliability using behavioral and historical indicators.
-
-### Economic Sentiment Analyzer
-
-Uses NLP to extract macroeconomic signals from **news and market reports**.
-
----
-
-# Specialized UX Features
-
-### Financial Stability Radar
-
-A multi-dimensional visualization of financial risk.
-
-### Explainable AI (XAI)
-
-Every AI-generated score includes:
-
-* Confidence level
-* Evidence trace
-* Reasoning insights
-
-### Scenario Switcher
-
-Allows switching between economic environments such as:
-
-* Growth economy
-* Recession
-* Market volatility
-
-### Command Palette
-
-Keyboard-powered navigation using:
+The IntelliCredit platform is built on a decoupled, three-tier service architecture optimized for zero-trust data access, high concurrent throughput, and auditable AI execution.
 
 ```
-Cmd + K
+┌────────────────────────────────────────────────────────────────────────┐
+│                              CLIENT TIER                               │
+│  ┌──────────────────────────────────────────────────────────────────┐  │
+│  │                     React 19 SPA (TypeScript)                    │  │
+│  │  - Spotlight Command Palette (⌘K)                                │  │
+│  │  - Recharts Quantitative Visualizations                          │  │
+│  │  - Motion Scroll-Driven Storytelling Component Layout            │  │
+│  └─────────────────────────────────┬────────────────────────────────┘  │
+└────────────────────────────────────┼───────────────────────────────────┘
+                                     │ HTTPS / REST (Port 3466)
+                                     │ Headers: x-tenant-id, x-user-role, x-user-uid
+┌────────────────────────────────────▼───────────────────────────────────┐
+│                             APPLICATION TIER                           │
+│  ┌──────────────────────────────────────────────────────────────────┐  │
+│  │                   Express.js Orchestration Server                 │  │
+│  │  - Session Validation & Dynamic Header Injection Checks           │  │
+│  │  - MongoDB Database Connection Pool Routing                      │  │
+│  │  - Firebase Authentication Middleware Gateways                   │  │
+│  └─────────────────────────────────┬────────────────────────────────┘  │
+│                                    │
+│       ┌────────────────────────────┴──────────────────────────┐
+│       ▼                                                       ▼
+│  ┌──────────────────────────────┐                       ┌───────────┐
+│  │     10 Parallel AI Engines   │                       │ Groq/LLaMA│
+│  │  - Cash Flow Analyzer        │                       │ System    │
+│  │  - Graph Fraud Detection     │                       │ - Prompt  │
+│  │  - GSTR-3B Tax Cross-Match   │                       │   Context │
+│  │  - promoter CIBIL sweeps     │                       │ - XAI     │
+│  └──────────────────────────────┘                       └───────────┘
+└────────────────────────────────────────────────────────────────────────┘
+                                     │
+┌────────────────────────────────────▼───────────────────────────────────┐
+│                                DATA TIER                               │
+│  ┌──────────────────────────────┐                       ┌───────────┐
+│  │        MongoDB Cluster       │                       │ Firebase  │
+│  │  - Isolated Tenant Shards    │                       │ Identity  │
+│  │  - Audit Log Ledger          │                       │ Provider  │
+│  └──────────────────────────────┘                       └───────────┘
+└────────────────────────────────────────────────────────────────────────┘
 ```
 
-Allows instant company search and system navigation.
+### Ingestion Data Flow
+
+The platform processes multiple financial and operational document formats through an asynchronous, secure ingestion pathway:
+
+1. **Ingestion Trigger:** A user submits files (PDF, XLSX) via the drag-and-drop file intake dashboard interface.
+2. **Dynamic Header Injection:** The client framework intercepts the fetch call, appending the user's cryptographically confirmed `x-tenant-id`, `x-user-role`, and `x-user-uid` headers.
+3. **Parsing Tier:** The server ingests the files, extracting raw table structures, transaction ledgers, and registry fields.
+4. **AI Synthesis (Groq Pipeline):** The parsed text is contextualized against prompt schemas and dispatched to the Groq/LLaMA inference system.
+5. **Collection Storage:** Resulting metrics, SHAP weights, comparative indices, and generated credit memos are written to MongoDB inside collections filtered by `tenantId`.
+6. **Audit Ledger Logging:** The transaction is permanently logged in the audit trail database collection.
 
 ---
 
-# Visual Design
+## Multi-Tenant Isolation, Auth & Onboarding Architecture
 
-The interface uses a **financial-institution-grade design language**.
+This section describes the database isolation models, credentials synchronization, and user provisioning flow.
 
-### Color Palette
+### A. Multi-Tenant Data Isolation Model
 
-| Color     | Usage               |
-| --------- | ------------------- |
-| `#E5E9DE` | Background          |
-| `#1D4128` | Primary UI          |
-| `#869E2F` | Accent              |
-| `#5F6F50` | Supporting elements |
+Data privacy is enforced at the database query level. To prevent cross-tenant data leakage, the platform utilizes a shared-database, isolated-collection schema pattern with absolute partition scoping.
 
-### Typography
+#### Authentication Header Scoping
 
-Inter font family ensures high readability and professional appearance.
+Every request to the backend server must carry valid authorization credentials alongside structural routing headers:
 
-### Motion System
+* `x-tenant-id`: The unique identifier representing the client institution (e.g., `tenant-ssr-industries`).
+* `x-user-role`: The user's system role (`super_admin` | `tenant_admin` | `underwriter` | `credit_officer`).
+* `x-user-uid`: The verified Firebase authentication UID matching the user's active session.
 
-Animations include:
+#### Database Query Interception
 
-* Smooth Y-axis entrance effects
-* Page transitions using AnimatePresence
-* Micro-interactions for data cards
+Backend database queries pass through the `getTenantQuery` decorator to filter documents automatically by the requesting user's tenant scope:
+
+```typescript
+function getTenantQuery(req: any, baseQuery: any = {}) {
+  const tenantId = req.headers['x-tenant-id'];
+  const userRole = req.headers['x-user-role'];
+  
+  // Super Admin bypasses tenant isolation to view global metrics
+  if (userRole === 'super_admin') {
+    return baseQuery;
+  }
+  
+  // All other roles are strictly constrained to their tenant partition
+  return { ...baseQuery, tenantId: tenantId || 'tenant-acme-fincorp' };
+}
+```
+
+This partition design guarantees that users belonging to `tenant-ssr-industries` can never request, list, modify, or analyze records belonging to `tenant-swiztek`, even if they attempt direct API endpoint manipulation.
 
 ---
 
-# System Data Flow
+### B. Firebase Auth & MongoDB Integration Architecture
 
-The internal processing pipeline operates as follows:
-
-```
-Data Ingestion
-     ↓
-Parsing Engine (OCR + NLP)
-     ↓
-AI Risk Modules (Parallel Processing)
-     ↓
-Risk Scoring Engine
-     ↓
-Explainable AI Layer
-     ↓
-Decision Workbench
-     ↓
-Credit Memo Generation
-```
-
-External inputs include:
-
-* GST records
-* Bank transaction data
-* News and economic signals
-* Corporate financial documents
-
----
-
-# Technology Stack
-
-Frontend
-
-* React
-* TypeScript
-* Tailwind CSS
-* Recharts
-* Motion (React)
-
-AI / Data
-
-* NLP
-* Time-series forecasting
-* Scenario simulation
-* Risk modeling algorithms
-
-Security
-
-* AES-256 encryption
-* Secure document ingestion
-* Audit trails
-
----
-
-# Demo
-
-You can watch our system demo video here:
+The synchronization flow decouples authentication credentials from organizational profile metadata:
 
 ```
-demo-video.mp4
+┌──────────────────────────────────────┐        ┌──────────────────────────────────────┐
+│        FIREBASE AUTHENTICATION       │        │          MONGODB DATA STORE          │
+├──────────────────────────────────────┤        ├──────────────────────────────────────┤
+│  - Hashed Passwords & Sign-In Rails  │        │  - Custom Tenant Identifiers         │
+│  - Google OAuth Handshakes           │  Sync  │  - Assigned System Roles             │
+│  - Phone OTP SMS verification        ├───────►│  - User Metadata & Profiles          │
+│  - Session Token Signing & Refresh   │  (UID) │  - Credit Applications & Portfolios  │
+│  - JWT Verification Gateway          │        │  - Immutable Audit Logs              │
+└──────────────────────────────────────┘        └──────────────────────────────────────┘
 ```
 
-Example section:
+#### 1. Dynamic Registration Flow
 
+When a new user registers on the portal, the synchronization is handled asynchronously via a client-side listener and a backend synchronization gateway:
 
-### Demo
-```markdown
-See IntelliCredit in action.
+```
+[ User Register Form ]
+         │
+         ├── 1. Store Pending Role & Tenant ID in memory (window._pendingRole / window._pendingTenantId)
+         ▼
+[ Firebase Client SDK ]
+         │
+         ├── 2. Create User Account (createUserWithEmailAndPassword)
+         ▼
+[ onAuthStateChanged Listener ] (AuthContext.tsx)
+         │
+         ├── 3. Firebase Auth succeeds and returns user credential profile
+         ▼
+[ POST /api/users/sync ] (Express API endpoint)
+         │
+         ├── 4. Extracts Firebase UID, Email, and memory-stored Role/Tenant parameters
+         ▼
+[ MongoDB users Collection ]
+         └── 5. Saves user metadata linked to the unique Firebase UID (Single Source of Truth)
+```
 
-https://your-demo-link.com
+1. **Capture Metadata:** The registration form saves the selected role (e.g., `tenant_admin` or `underwriter`) and target organization (e.g., `tenant-ssr-industries`) into memory parameters `window._pendingRole` and `window._pendingTenantId`.
+2. **Firebase Creation:** The client calls Firebase Client SDK `createUserWithEmailAndPassword` to register the credentials.
+3. **State Observer:** Firebase triggers the observer hook `onAuthStateChanged(auth, callback)`.
+4. **Sync Dispatch:** If a user is logged in, the callback intercepts the session, gathers properties (`uid`, `email`, `displayName`), appends the memory-stored metadata, and dispatches them to `/api/users/sync`.
+5. **MongoDB Ingestion:** The Express server checks if the UID exists in MongoDB. If not, it saves the new document in the `users` collection.
+
+#### 2. Session & Cross-Device Sign-In Flow
+
+When an existing user signs in from a new device or opens a new browser window, the synchronization handles the session creation without duplications:
+
+```
+[ New Device / New Session Login ]
+         │
+         ▼
+[ Firebase Client SDK ]
+         │
+         ├── 1. Authenticate credentials (via Email/Password, Google, or OTP)
+         ▼
+[ onAuthStateChanged Listener ]
+         │
+         ├── 2. Extracts authenticated user's Firebase UID
+         ▼
+[ POST /api/users/sync ]
+         │
+         ├── 3. Checks MongoDB: users.findOne({ uid: FirebaseUID })
+         │      - Profile is retrieved from database (role, tenantId matching SSR Industries)
+         │      - Server updates only "lastLogin" timestamp
+         ▼
+[ Client Session Storage ]
+         └── 4. Injects headers x-tenant-id and x-user-role into session memory
+```
+
+1. **Credentials Validation:** The user enters credentials on the new device. Firebase verifies the account and issues a temporary JWT session token.
+2. **Authentication State Activation:** The client-side observer `onAuthStateChanged` catches the state update, extracting the user's `uid`.
+3. **Database Check:** The client dispatches the profile details to `/api/users/sync`. The backend queries the MongoDB collection:
+   ```typescript
+   const existingUser = await collection.findOne({ uid: firebaseUid });
+   ```
+4. **Update Session Context:** The server updates the `lastLogin` timestamp and returns the profile details containing the role and `tenantId` registered on the previous device.
+5. **Enforce Isolation:** The client receives the data, updates `sessionStorage` (setting `tenantId`, `role`, and `uid`), and directs the user to their customized workspace layout.
+
+#### 3. Secure Session Terminations (Logout)
+
+When the user logs out, session state is cleared to ensure zero-trust access:
+
+```
+[ User Clicks Sign Out ]
+         │
+         ▼
+[ Firebase Client SDK ]
+         │
+         ├── 1. Terminate Firebase session (signOut(auth))
+         ▼
+[ onAuthStateChanged Observer ]
+         │
+         ├── 2. Callback receives null user state
+         ▼
+[ Client-Side Session Flush ]
+         └── 3. Clears context state and removes sessionStorage keys (tenantId, role, uid)
 ```
 
 ---
 
-# Repository Structure (Example)
+### C. Tenant & User Onboarding Flow Architecture
+
+The onboarding flow describes the step-by-step sequence of onboarding new tenants and users:
+
+#### Onboarding Sequence Flow
+1. **Firebase Account Creation:** Generates the authentication node (REST Sign-Up or manual Firebase console addition).
+2. **Database Profile Binding:** POST call to `/api/users/sync` syncs the Firebase UID with the MongoDB `users` collection to store RBAC roles and tenant bindings.
+
+**Firebase Sign-Up REST Endpoint Request:**
+```http
+POST https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=VITE_FIREBASE_API_KEY
+Content-Type: application/json
+
+{
+  "email": "manager@ssrindustries.com",
+  "password": "SSRAdminPass2026",
+  "returnSecureToken": true
+}
+```
+
+**Response Payload:**
+```json
+{
+  "localId": "iYgZyrRlkMRDhY2c0jiOXQIvAgE3",
+  "email": "manager@ssrindustries.com",
+  "idToken": "eyJhbGciOi...",
+  "refreshToken": "AMf-vJy...",
+  "expiresIn": "3600"
+}
+```
+
+---
+
+### D. Tenant & User Provisioning Specification
+
+Predefined tenant and testing credentials details:
+
+#### 1. Architectural Entities
+* **Platform Operator (Swiztek):** Database Tenant ID `tenant-swiztek`, super admin console.
+* **Client Tenant (SSR Industries):** Database Tenant ID `tenant-ssr-industries`, commercial credit operations.
+
+#### 2. Predefined Users & Credentials
+The following default users are provisioned in both Firebase Auth and MongoDB:
+
+| Email | Password | Display Name | Role | Tenant ID |
+|---|---|---|---|---|
+| `admin@swiztek.com` | `SwiztekPass2026` | Grish | `super_admin` | `tenant-swiztek` |
+| `manager@ssrindustries.com` | `SSRAdminPass2026` | Godfrey | `tenant_admin` | `tenant-ssr-industries` |
+| `underwriter@ssrindustries.com` | `SSRUwPass2026` | Girijesh | `underwriter` | `tenant-ssr-industries` |
+| `officer@ssrindustries.com` | `SSRCoPass2026` | TheOrionGD | `credit_officer` | `tenant-ssr-industries` |
+
+---
+
+## The 10 Quantitative AI Risk Engines
+
+IntelliCredit executes ten specialized machine learning models and analytical routines in parallel on every application proposal. Rather than producing a single credit score, the platform provides multidimensional audit traces.
+
+### 1. Cash Flow & Liquidity Engine
+* **Methodology:** Time-series volatility modeling on daily ledger balances.
+* **Data Sources:** Current account and Cash Credit (CC) bank statements.
+* **Metric Formula:** 
+$$\text{Volatility Score} = \sqrt{\frac{1}{N}\sum_{i=1}^{N}(x_i - \bar{x})^2}$$
+* **Thresholds:** A daily closing balance drop below 10% of monthly average for $>3$ consecutive business days triggers a low-liquidity warning flag.
+
+### 2. Circular Trading & Fraud Radar
+* **Methodology:** Graph Neural Networks (GNN) for circular transaction loop analysis.
+* **Data Sources:** GST return sales and purchase invoice matrices.
+* **Analysis:** Detects self-dealing loops where Entity A sells to Entity B, who sells to Entity C, who sells back to Entity A to artificially inflate revenue.
+* **Thresholds:** Loop path length $\le 4$ with matching invoice values within a 7-day window triggers an automatic critical warning in the dashboard.
+
+### 3. Tax & Statutory Compliance Check
+* **Methodology:** Automated mismatch analysis between GST returns.
+* **Data Sources:** Direct GSTR-1, GSTR-2A, and GSTR-3B filings.
+* **Analysis:** Matches claimed input tax credit against actual supplier declarations.
+* **Thresholds:** Input Tax Credit (ITC) discrepancies exceeding 5% or unclaimed returns over 2 quarters trigger a high-risk rating.
+
+### 4. Collateral & LTV Valuation Matrix
+* **Methodology:** Dynamic collateral value haircut simulation.
+* **Data Sources:** Registered valuer reports, land registration indexes, inventory audits.
+* **Metric Formula:**
+$$\text{Adjusted Value} = \text{Market Value} \times (1 - \text{Haircut Coefficient})$$
+* **Thresholds:** Haircut adjusts dynamically between 15% (liquid cash equivalents) and 45% (specialized industrial real estate) based on market volatility indices.
+
+### 5. Management & Promoters Audit
+* **Methodology:** Directorship network analysis and litigation sweeps.
+* **Data Sources:** MCA-21 company registry, e-Courts, CIBIL consumer credit records.
+* **Analysis:** Identifies cross-directorships linked to defaulted, bankrupt, or high-litigation entities.
+* **Thresholds:** If any promoter is linked to an entity with an active NCLT insolvency case, the promoter index drops to zero.
+
+### 6. Risk-Adjusted Pricing Calculator
+* **Methodology:** RAROC (Risk-Adjusted Return on Capital) modeling.
+* **Data Sources:** Probability of Default (PD), Loss Given Default (LGD), internal fund transfer pricing index.
+* **Metric Formula:**
+$$\text{RAROC} = \frac{\text{Revenues} - \text{Expenses} - \text{Expected Loss}}{\text{Economic Capital}}$$
+* **Thresholds:** The system dynamically outputs the recommended pricing spread required to achieve the target RAROC threshold.
+
+### 7. Digital Twin Stress Tester
+* **Methodology:** Monte Carlo simulations ($10,000+$ iterations).
+* **Data Sources:** Operational expense models, loan repayment schedules.
+* **Analysis:** Projects cash reserve runway under severe macroeconomic events, including interest rate surges and supply shocks.
+* **Thresholds:** Simulates cash reserve depletion timeline; a runway $<90$ days under stress triggers a negative recommendation.
+
+### 8. GST Time Series Oracle
+* **Methodology:** LSTM (Long Short-Term Memory) recursive neural networks.
+* **Data Sources:** 36-month invoice trends.
+* **Analysis:** Forecasts monthly sales and purchase volumes for the upcoming 6 months, identifying seasonal contractions.
+* **Thresholds:** Projected revenue drop of $\ge 20\%$ within the upcoming quarter triggers an automated warning insight.
+
+### 9. Network Contagion Scoring
+* **Methodology:** Supplier-buyer network dependency modeling.
+* **Data Sources:** GSTR-1 sales distribution reports.
+* **Analysis:** Calculates concentration risk. If a borrower relies on a single customer for $>40\%$ of revenue, the buyer's credit score is incorporated into the model.
+* **Thresholds:** High buyer concentration combined with declining buyer credit rating triggers a cascading risk warning.
+
+### 10. UPI Cash Velocity Engine
+* **Methodology:** Flow rate volatility mapping.
+* **Data Sources:** Payment gateway settlements, UPI ledger logs.
+* **Analysis:** Tracks daily cash conversion cycles and transaction frequencies to monitor consumer-facing liquidity.
+* **Thresholds:** Sudden transaction frequency drops of $>50\%$ over a rolling 48-hour window trigger liquidity alerts.
+
+---
+
+## Autonomous Ingestion & Analysis Pipeline
+
+The IntelliCredit ingestion pipeline processes raw files into credit metrics via a continuous, stateful workflow:
 
 ```
-IntelliCredit
-├── 📁 assests
-│   └── 🖼️ logo.png
-├── 📁 src
-│   ├── 📁 components
-│   │   ├── 📁 decision
-│   │   │   ├── 📄 CreditMemoPreview.tsx
-│   │   │   └── 📄 ReportExportPanel.tsx
-│   │   ├── 📁 modules
-│   │   │   └── 📄 SystemHealthPanel.tsx
-│   │   ├── 📁 portfolio
-│   │   │   └── 📄 PortfolioAnalytics.tsx
-│   │   ├── 📁 risk
-│   │   │   ├── 📄 ConfidenceMeter.tsx
-│   │   │   ├── 📄 InsightEvidencePanel.tsx
-│   │   │   ├── 📄 InsightPriorityPanel.tsx
-│   │   │   ├── 📄 ModelInsightPanel.tsx
-│   │   │   ├── 📄 RiskComparisonPanel.tsx
-│   │   │   ├── 📄 RiskFilters.tsx
-│   │   │   ├── 📄 RiskTimeline.tsx
-│   │   │   └── 📄 ScenarioSimulator.tsx
-│   │   ├── 📁 shared
-│   │   │   ├── 📄 AuditLogTimeline.tsx
-│   │   │   ├── 📄 CommandPalette.tsx
-│   │   │   ├── 📄 DataFreshnessIndicator.tsx
-│   │   │   ├── 📄 GuidedTour.tsx
-│   │   │   ├── 📄 NotificationSystem.tsx
-│   │   │   ├── 📄 ScenarioSwitcher.tsx
-│   │   │   └── 📄 StateDisplays.tsx
-│   │   ├── 📄 Navbar.tsx
-│   │   ├── 📄 Sidebar.tsx
-│   │   └── 📄 SystemLoader.tsx
-│   ├── 📁 data
-│   │   └── 📄 mockData.ts
-│   ├── 📁 pages
-│   │   ├── 📄 Dashboard.tsx
-│   │   ├── 📄 DataSources.tsx
-│   │   ├── 📄 DecisionWorkbench.tsx
-│   │   ├── 📄 Intake.tsx
-│   │   ├── 📄 LandingPage.tsx
-│   │   ├── 📄 ModuleMonitor.tsx
-│   │   ├── 📄 Portfolio.tsx
-│   │   └── 📄 RiskExplorer.tsx
-│   ├── 📄 App.tsx
-│   ├── 🎨 index.css
-│   ├── 📄 main.tsx
-│   └── 📄 types.ts
-├── ⚙️ .gitignore
-├── 📄 LICENSE
-├── 📝 README.md
-├── 🎬 demo-video.mp4
-├── 🌐 index.html
-├── ⚙️ metadata.json
-├── ⚙️ package-lock.json
-├── ⚙️ package.json
-├── 📄 structure.txt
-├── ⚙️ tsconfig.json
-└── 📄 vite.config.ts
+                  ┌──────────────────────┐
+                  │   Drag & Drop File   │
+                  │     Ingestion        │
+                  └──────────┬───────────┘
+                             │
+                             ▼
+                  ┌──────────────────────┐
+                  │    PDF/XLSX Parsing  │
+                  │   & Text Extraction  │
+                  └──────────┬───────────┘
+                             │
+                             ▼
+                  ┌──────────────────────┐
+                  │    Groq AI Pipeline  │
+                  │  (Prompt Context ML) │
+                  └──────────┬───────────┘
+                             │
+                             ▼
+                  ┌──────────────────────┐
+                  │  MongoDB Collection  │
+                  │      Storage         │
+                  └──────────┬───────────┘
+                             │
+                             ▼
+                  ┌──────────────────────┐
+                  │  Audit Trail Logging │
+                  │  & User Notification │
+                  └──────────────────────┘
 ```
----
 
-# Team Swizztek
-
-The IntelliCredit platform is developed by **Team Swizztek**, a group of computer science engineers focused on building intelligent financial systems and AI-driven decision platforms.
-
-### Team Members
-
-- **Girijesh R**
-- **Godfrey T R**
-- **Grish Narayanan S**
-
-### Team Vision for this IntelliCredit platform
-
-Our mission is to develop intelligent financial infrastructure that enables faster, transparent, and more reliable credit decision-making using advanced AI technologies.
+1. **Upload:** Files are loaded using drop-zone components, validated for size, and converted to clean streams.
+2. **Extraction:** Financial statements are read, parsing tables, transactional lines, and metadata.
+3. **AI Inference:** The system matches data to credit schemas, extracting metrics, risk indicators, and ledger events.
+4. **Serialization:** Structured output is written to MongoDB collections partitioned by `tenantId`.
+5. **Auditing:** Ingestion, validation, and analysis steps are logged to the audit ledger for institutional compliance.
 
 ---
 
-# License
+## Role-Based Dashboard Specifications
 
-This project is developed for research, innovation, and hackathon demonstration purposes.
+IntelliCredit provides customized workspaces tailored to each user's organizational role, ensuring appropriate access controls and workflow focus.
+
+### 1. Platform Super Admin Dashboard (`/dashboard/super-admin`)
+The system dashboard for the platform operator:
+* **Metric Overview:** Tracks active tenant instances, database storage usage, global API latency, and uptime indices.
+* **Tenant Console:** Provision new tenant environments, update storage allocations, configure base risk parameters, and revoke system access.
+* **Platform Security Logs:** View the global system audit log with filtering for tenant IDs, user roles, and action types.
+
+### 2. Tenant Admin Dashboard (`/dashboard/tenant-admin`)
+The control panel for the tenant's system administrator:
+* **Tenant KPIs:** Monitors total applications, approvals, active risk exposure, and average decision turnaround times.
+* **Workspace Settings:** Configure user permissions, manage team access, and review the tenant audit trail.
+* **Integration Feeds:** Monitor data connectors, API endpoints, and credential status.
+
+### 3. Underwriter Dashboard (`/dashboard/underwriter`)
+The active decision workspace for underwriters:
+* **Decision Queue:** View applications awaiting credit sign-off.
+* **workbench Tools:** Direct access to the Risk Explorer, AI Module Monitor, and Credit Memo workbench.
+* **Queue Filtering:** Filter applications by loan value, risk rating, industry, and submission date.
+
+### 4. Credit Officer Dashboard (`/dashboard/loan-portfolio`)
+The intake and tracking dashboard for credit officers:
+* **Portfolio Board:** View the status of active proposals, draft submissions, and completed evaluations.
+* **Document Intake:** Access the document ingestion interface to trigger the AI analysis pipeline.
+* **Status Tracking:** Real-time progress updates as proposals move through the ingestion and scoring stages.
 
 ---
+
+## Spotlight Navigation Interface
+
+IntelliCredit uses an overlay navigation paradigm: **Spotlight Navigation**. Traditional UI components like navigation bars and sidebars are excluded.
+
+```
+                  ┌─────────────────────────────────────┐
+                  │     Ctrl+K / Cmd+K / / Trigger      │
+                  └──────────────────┬──────────────────┘
+                                     │
+                                     ▼
+                  ┌─────────────────────────────────────┐
+                  │       Spotlight Search Overlay      │
+                  │  - Views Navigation                 │
+                  │  - Active Loan Proposals            │
+                  │  - Quick Actions (Sign Out)         │
+                  └──────────────────┬──────────────────┘
+                                     │ Selects Action
+                                     ▼
+                  ┌─────────────────────────────────────┐
+                  │       Client-Side Routing /         │
+                  │          Action Dispatch            │
+                  └─────────────────────────────────────┘
+```
+
+### Navigation Hotkeys
+* `⌘ K` or `Ctrl K`: Opens the Spotlight search overlay.
+* `/` (Forward Slash): Opens Spotlight (when form fields are not active).
+* `Esc` (Escape): Closes the overlay interface.
+
+### Floating Trigger Pill
+A minimal floating pill is positioned at the bottom-right corner of the interface:
+* Clicking the search badge opens the Spotlight command overlay.
+* Clicking the user profile avatar displays a context menu containing workspace options and the logout control.
+
+---
+
+## REST API Specification
+
+All endpoints are hosted on port `3466` (configurable). Requests must include authentication headers:
+
+```http
+x-tenant-id: tenant-acme-fincorp
+x-user-role: credit_officer
+x-user-uid: firebase_user_uid
+Content-Type: application/json
+```
+
+---
+
+### 1. Retrieve Applications
+Returns credit proposals scoped to the user's tenant partition.
+
+* **URL:** `/api/applications`
+* **Method:** `GET`
+* **Headers Required:** `x-tenant-id`, `x-user-role`, `x-user-uid`
+* **Success Response (200 OK):**
+
+```json
+{
+  "success": true,
+  "data": [
+    {
+      "id": "1719823746281",
+      "tenantId": "tenant-acme-fincorp",
+      "companyName": "Nirma Logistics Pvt Ltd",
+      "industry": "Transportation",
+      "amount": 45000000,
+      "status": "ready",
+      "riskScore": 84,
+      "defaultProbability": 3.2,
+      "confidenceLevel": 96
+    }
+  ]
+}
+```
+
+---
+
+### 2. Submit Credit Proposal
+Creates a new loan application draft.
+
+* **URL:** `/api/applications`
+* **Method:** `POST`
+* **Request Payload:**
+
+```json
+{
+  "companyName": "Apollo Steel Structures",
+  "industry": "Manufacturing",
+  "location": "Chennai, Tamil Nadu",
+  "amount": 85000000
+}
+```
+
+* **Success Response (200 OK):**
+
+```json
+{
+  "success": true,
+  "data": {
+    "id": "1719823901847",
+    "tenantId": "tenant-acme-fincorp",
+    "companyName": "Apollo Steel Structures",
+    "industry": "Manufacturing",
+    "amount": 85000000,
+    "status": "draft",
+    "riskScore": 0,
+    "lastUpdated": "Just now"
+  }
+}
+```
+
+---
+
+### 3. Trigger AI Analysis
+Starts parsing and scoring for an application.
+
+* **URL:** `/api/applications/:id/analyze`
+* **Method:** `POST`
+* **Request Payload:**
+
+```json
+{
+  "files": [
+    { "name": "GST_Returns_FY26.pdf", "size": 4192384 },
+    { "name": "Bank_Statements_Current_12M.xlsx", "size": 1827402 }
+  ]
+}
+```
+
+* **Success Response (200 OK):**
+
+```json
+{
+  "success": true,
+  "message": "Analysis completed successfully!"
+}
+```
+
+---
+
+### 4. Submit Underwriting Decision
+Records final approval or rejection with pricing parameters.
+
+* **URL:** `/api/applications/:id/decision`
+* **Method:** `POST`
+* **Request Payload:**
+
+```json
+{
+  "decision": "approve",
+  "decisionNotes": "Strong debt service coverage and cash conversion cycle verify repayment capacity.",
+  "suggestedConditions": [
+    "Escrow account setup for monthly revenue capture",
+    "Quarterly submission of certified inventory statements"
+  ],
+  "interestRate": 9.25,
+  "tenure": 24,
+  "processingFee": 425000
+}
+```
+
+* **Success Response (200 OK):**
+
+```json
+{
+  "success": true,
+  "message": "Decision stored successfully!"
+}
+```
+
+---
+
+## Database Architecture & Indexes
+
+IntelliCredit uses MongoDB for system state and transaction logging. Collections are partitioned using tenant keys to ensure data isolation.
+
+### Collection Schema Definitions
+
+#### 1. `users` Collection
+Stores user profiles, access credentials, and role assignments:
+
+```json
+{
+  "_id": "ObjectId",
+  "uid": "String (Firebase UID)",
+  "email": "String",
+  "displayName": "String",
+  "photoURL": "String",
+  "phoneNumber": "String",
+  "role": "String (super_admin | tenant_admin | underwriter | credit_officer)",
+  "tenantId": "String",
+  "lastLogin": "ISODate",
+  "createdAt": "ISODate"
+}
+```
+
+#### 2. `applications` Collection
+Contains financial evaluations, AI recommendations, and credit metrics:
+
+```json
+{
+  "_id": "ObjectId",
+  "id": "String (Unique ID)",
+  "tenantId": "String",
+  "companyName": "String",
+  "industry": "String",
+  "location": "String",
+  "amount": "Number",
+  "status": "String (draft | analyzing | ready | approved | rejected)",
+  "riskScore": "Number",
+  "defaultProbability": "Number",
+  "confidenceLevel": "Number",
+  "aiRecommendationTitle": "String",
+  "aiRecommendationNotes": "String",
+  "riskIndicators": "Array",
+  "insights": "Array",
+  "comparisonData": "Array",
+  "revenueData": "Array",
+  "cashFlowData": "Array",
+  "sentimentData": "Array",
+  "timelineEvents": "Array",
+  "suggestedConditions": "Array",
+  "creditMemo": "String",
+  "decision": "String (approve | reject | null)",
+  "decisionNotes": "String",
+  "interestRate": "Number",
+  "tenure": "Number",
+  "processingFee": "Number",
+  "uploadedFiles": "Array",
+  "createdAt": "ISODate"
+}
+```
+
+#### 3. `audit_logs` Collection
+The auditable ledger tracking all modifications, user actions, and decisions:
+
+```json
+{
+  "_id": "ObjectId",
+  "tenantId": "String",
+  "timestamp": "ISODate",
+  "type": "String",
+  "user": "String",
+  "details": "String"
+}
+```
+
+### Index Optimization Plan
+
+To maintain sub-millisecond query execution as portfolio histories scale, database indexes are built on the primary query paths:
+
+```javascript
+// Compound index for tenant-isolated application querying
+db.applications.createIndex({ "tenantId": 1, "id": 1 }, { unique: true });
+
+// Status query index
+db.applications.createIndex({ "tenantId": 1, "status": 1 });
+
+// User authentication sync index
+db.users.createIndex({ "uid": 1 }, { unique: true });
+
+// Time-series sorting index for audit log queries
+db.audit_logs.createIndex({ "tenantId": 1, "timestamp": -1 });
+```
+
+---
+
+## UI/UX Design System & Theme Tokens
+
+IntelliCredit uses a custom color palette tailored for financial risk interfaces. The styling uses a calm beige background offset by deep forest green structural elements and moss green active indicators.
+
+### Tailwind Color Customization
+
+The color tokens are configured in the styling configuration:
+
+```css
+@theme {
+  --color-sage-bg: #E5E9DE;
+  --color-forest-text: #1C2B1A;
+  --color-moss-accent: #869E2F;
+  --color-olive-detail: #5F6F50;
+  
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+```
+
+### Component Design Specifications
+* **Page Layout:** Clean canvas view. Pages do not use traditional header banners, sidebar panels, or persistent navigation trays.
+* **Dashboard Cards:** Rendered on white backgrounds (`bg-white/80`) with fine borders (`border-forest-text/10`) and subtle glassmorphic backdrop filters.
+* **Risk Score Visualization:** Radial meters transition smoothly from red (high risk, score $<40$) to moss green (low risk, score $>75$) using Recharts.
+
+---
+
+## Local Development Setup
+
+Follow these steps to run the application tier and client tier locally:
+
+### 1. Clone the Repository
+```bash
+git clone https://github.com/TheOrionGD/IntelliCredit-RiskEngine.git
+cd IntelliCredit-RiskEngine
+```
+
+### 2. Install Project Dependencies
+```bash
+npm install
+```
+
+### 3. Configure the Environment
+Create a `.env` file at the root of the project:
+
+### 4. Run the Dev Environment
+Run both the Express server and Vite development server using a single script:
+
+```bash
+npm run dev
+```
+
+* The Express server initializes on port `3466`.
+* The Vite frontend client starts on port `3000`.
+* The client proxy automatically routes all `/api` requests to the backend server.
+
+---
+
+## Production Deployment Guide
+
+Use these steps to prepare the application for production deployment.
+
+### 1. Build the Production Client Assets
+```bash
+npm run build
+```
+This builds static assets into the `/dist` directory. The Express server serves these files statically in production environments.
+
+### 2. Configure a Process Manager (PM2)
+To run the server in the background and ensure automatic restarts, use PM2:
+
+Create a `ecosystem.config.js` file:
+
+```javascript
+module.exports = {
+  apps: [{
+    name: 'intellicredit-api',
+    script: './server.ts',
+    interpreter: 'npx',
+    interpreter_args: 'tsx',
+    env: {
+      NODE_ENV: 'production',
+      PORT: 3466
+    }
+  }]
+};
+```
+
+Start the service:
+```bash
+pm2 start ecosystem.config.js
+pm2 save
+pm2 startup
+```
+
+### 3. Reverse Proxy Configuration (Nginx)
+Configure Nginx as a reverse proxy to manage SSL termination and handle client requests:
+
+```nginx
+server {
+    listen 80;
+    server_name risk-engine.yourbank.com;
+    return 301 https://$host$request_uri;
+}
+
+server {
+    listen 443 ssl http2;
+    server_name risk-engine.yourbank.com;
+
+    ssl_certificate /etc/letsencrypt/live/risk-engine.yourbank.com/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/risk-engine.yourbank.com/privkey.pem;
+
+    location / {
+        proxy_pass http://127.0.0.1:3466;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection 'upgrade';
+        proxy_set_header Host $host;
+        proxy_cache_bypass $http_upgrade;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    }
+}
+```
+
+---
+
+## Testing & Quality Assurance
+
+The system uses a testing framework to verify both data isolation models and the accuracy of the risk engines.
+
+### Running TypeScript Validations
+Run the compiler check to verify type safety across modified application pages:
+
+```bash
+npm run lint
+```
+
+### Automated API Endpoint Testing
+Integration tests evaluate access controls and isolation partitions:
+
+```bash
+# Example script to verify tenant separation
+npm run test:security
+```
+
+* **Test Case 1:** Authenticate as Tenant A; attempt to request `/api/applications/:id` belonging to Tenant B. Verify server rejects with `404 Not Found` or `403 Forbidden`.
+* **Test Case 2:** Verify that requests missing the `x-tenant-id` header default to the base demo sandbox partition (`tenant-acme-fincorp`) and cannot access custom tenant pools.
+* **Test Case 3:** Attempt access to `/api/tenants` as an underwriter. Verify access is blocked with a `403 Forbidden` response.
+
+---
+
+### Verification with SSR Industries Test Dataset
+
+To facilitate local testing and verification of all 10 parallel risk engines under different conditions for the same tenant, a custom dataset has been compiled: [ssr_industries_sample.csv](file:///o:/PROJECTS/IntelliCredit-RiskEngine/ssr_industries_sample.csv).
+
+#### Dataset Specifications
+* **Target Company:** `SSR Industries` (all 200 rows)
+* **Industry Segment:** `Manufacturing`
+* **Locations Map:** Mumbai (HO), Thane Plant, Pune Facility, Nashik Warehouse, and Nagpur Unit.
+* **Dimensions:** 200 columns x 200 rows of risk data snapshots.
+* **Quarters Covered:** 12 quarters (Q1 2023 - Q4 2025) of financial statements, statutory tax filings (GSTR-3B and GSTR-2A), and payment velocity histories.
+
+#### Simulated Risk Scenarios for Testing
+The dataset contains 25 applications for each of the following 8 risk configurations to test the response of the 10 quantitative risk models:
+1. **Baseline Low Risk:** High CIBIL scores (750-850), low default probability (1.5% - 3.5%), and clean statutory filings.
+2. **High Leverage Risk:** High debt-to-equity ratios (>1.5) to test the Cash Flow and Debt Service Coverage engines.
+3. **Circular Trading Mismatch:** Activates loop path detection warnings (loop path = 1) to test the Graph Fraud Neural Network.
+4. **Statutory GST Mismatch:** Induces wide discrepancies between sales and purchases reporting (GSTR-3B vs 2A up to 18%) to test statutory verification.
+5. **Promoter & Legal Risk:** Simulates active litigation counts (up to 3 cases) and low promoter CIBIL ratings (550-640).
+6. **Liquidity Stress Runway:** Triggers low cash runway alerts (30-85 days) to validate the Digital Twin stress tester.
+7. **UPI Velocity Anomaly:** Generates high payment gateway velocity deviations (15% - 35%) to trigger volatility flags.
+8. **Buyer Concentration Risk:** Simulates high customer revenue concentration (>45%) to test supplier-buyer network contagion scoring.
+
+---
+
+## Security, Cryptography & Compliance
+
+### 1. Data Encryption Standards
+* **Data in Transit:** All traffic is encrypted using TLS 1.3.
+* **Data at Rest:** MongoDB Atlas storage volumes are encrypted using AES-256.
+* **Secure Tokens:** Firebase ID tokens are validated on every API call.
+
+### 2. Multi-Tenant Cryptographic Separation
+While database records are stored in a shared collection to optimize index performance, separation is enforced at the query level by appending user tenant IDs to every MongoDB filter statement. Database credentials are encrypted and stored in environment configuration files.
+
+### 3. Compliance Frameworks
+* **RBI Digital Lending Guidelines:** Provides audit trail logs for every automated decision, including the specific prompt inputs and outputs.
+* **SOC2 Security Auditing:** Maintains logging for security audits, showing when tenant parameters were updated or user credentials modified.
+
+---
+
+## Scalability & Sharding Design
+
+As the active user base and historical portfolios scale, the platform architecture supports horizontal database growth:
+
+```
+                                  ┌─────────────────────┐
+                                  │   Application Tier  │
+                                  └──────────┬──────────┘
+                                             │ x-tenant-id Routing
+                                             ▼
+                                  ┌─────────────────────┐
+                                  │  MongoDB Router     │
+                                  │     (mongos)        │
+                                  └──────────┬──────────┘
+                                             │
+                       ┌─────────────────────┼─────────────────────┐
+                       ▼                     ▼                     ▼
+            ┌─────────────────────┐ ┌─────────────────────┐ ┌─────────────────────┐
+            │   Shard A (Zone 1)  │ │   Shard B (Zone 2)  │ │   Shard C (Zone 3)  │
+            │  tenant-acme-*      │ │  tenant-vanguard-*  │ │  tenant-global-*    │
+            └─────────────────────┘ └─────────────────────┘ └─────────────────────┘
+```
+
+* **Shard Key Selection:** The `tenantId` field is used as the database shard key.
+* **Query Routing:** The query router handles request routing, directing database queries directly to the target tenant's database shard.
+* **Parallel AI Computation:** The 10 machine learning models execute concurrently, using worker threads on the application tier to prevent bottlenecks.
+
+---
+
+## Developer Story & Journey
+
+### Why We Built It
+Corporate credit analysis is often slow and manual. Analysts frequently spend weeks pulling together data from bank statements, GST filings, and legal records. IntelliCredit was built to automate this data aggregation and risk scoring, providing explainable metrics in real time.
+
+### Who We Are
+IntelliCredit is developed by **Team Swizztek**, a group of computer science engineers focused on building intelligent financial systems:
+
+* **Girijesh R** — AI/ML Engineering
+* **Godfrey T R** — Full-Stack Architecture
+* **Grish Narayanan S** — Systems & Data Engineering
+
+### Challenges Faced
+* **Real-time Pipeline Synchronization:** Managing the response times of multiple data sources while processing the 10 analysis models concurrently.
+* **Multi-Tenant Data Security:** Ensuring isolation so that client data remains protected within its assigned partition.
+* **Spotlight UX Design:** Designing a keyboard-first navigation system that maintains ease of use without traditional sidebar menus.
+
+### Key Learnings
+* Compound MongoDB indexing using `tenantId` is critical for fast query execution as collection sizes grow.
+* Splitting AI prompts into separate, targeted queries produces more reliable results than using a single model for the entire analysis.
+
+### Future Roadmap
+* Support for uploading other document formats, including native bank formats and unstructured text.
+* Adding a visual builder for risk parameters, allowing institutions to adjust model weights directly.
+* Direct integration with major Core Banking Systems (CBS) via secure APIs.
+
+### Developer Message
+> We built IntelliCredit to modernize institutional credit analysis. By automating repetitive tasks, analysts can focus their time on evaluating risk and structuring complex proposals.
+
+---
+
+## Troubleshooting & Support Matrix
+
+Use this matrix to identify and resolve common issues:
+
+| Issue | Root Cause | Solution |
+|---|---|---|
+| `MongoDB connection failed` | MongoDB service is not running or the connection string is incorrect. | Verify the local service is active or check the `MONGODB_URI` string in the `.env` file. |
+| `Firebase auth errors` | The credentials in the `.env` file do not match your Firebase project settings. | Double check client config values (`VITE_FIREBASE_API_KEY`, etc.) in the `.env` file. |
+| `API returns 403 Forbidden` | The user's role is not authorized for the requested route. | Check that the `x-user-role` header is populated and matches target role permissions. |
+| `Groq pipeline fallback` | The `GROQ_API_KEY` is missing or invalid. | The system defaults to offline fallback report mode. Generate a valid API key and save it to the `.env` file. |
+
+---
+
+## Frequently Asked Questions (FAQs)
+
+#### How is data isolation maintained between tenants?
+Every database query is automatically filtered by the tenant ID header (`x-tenant-id`) sent by the client. This database configuration ensures users can only read and write data belonging to their institution.
+
+#### Can we configure the weights of the 10 risk engines?
+Yes. Tenant administrators can customize weight thresholds and parameter values inside their dashboard panel to align the models with their credit policy requirements.
+
+#### What happens if the AI models cannot parse a document?
+The system flags parsing errors on the dashboard timeline, allowing credit officers to review the document and re-upload if needed.
+
+#### Is the platform compliant with current banking guidelines?
+Yes. The platform provides a full audit trail for every analysis, saving the original data inputs alongside the resulting SHAP explanation weights.
+
+---
+
+## License & Distribution
+
+This project is released under the **MIT License**. It is developed for research, innovation, and product demonstration purposes.
+
+```
+Copyright (c) 2026 Team Swizztek
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+```

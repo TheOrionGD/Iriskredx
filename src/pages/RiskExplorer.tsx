@@ -27,56 +27,84 @@ import { RiskComparisonPanel } from '../components/risk/RiskComparisonPanel';
 import { InsightPriorityPanel } from '../components/risk/InsightPriorityPanel';
 import { ScenarioSimulator } from '../components/risk/ScenarioSimulator';
 import { ConfidenceMeter } from '../components/risk/ConfidenceMeter';
-import { mockComparisonData, mockInsights } from '../data/mockData';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+import { fetchApplicationDetails } from '../lib/axion';
+import { Loader2 } from 'lucide-react';
 
-const revenueData = [
-  { month: 'Jan', revenue: 400, peer: 380 },
-  { month: 'Feb', revenue: 450, peer: 400 },
-  { month: 'Mar', revenue: 420, peer: 410 },
-  { month: 'Apr', revenue: 380, peer: 420 },
-  { month: 'May', revenue: 390, peer: 430 },
-  { month: 'Jun', revenue: 410, peer: 440 },
-];
+interface RiskExplorerProps {
+  applicationId: string;
+}
 
-const cashFlowData = [
-  { day: '1', velocity: 65 },
-  { day: '5', velocity: 80 },
-  { day: '10', velocity: 45 },
-  { day: '15', velocity: 90 },
-  { day: '20', velocity: 70 },
-  { day: '25', velocity: 55 },
-  { day: '30', velocity: 85 },
-];
-
-const sentimentData = [
-  { sector: 'Regulatory', score: 40 },
-  { sector: 'Market Demand', score: 85 },
-  { sector: 'Raw Materials', score: 60 },
-  { sector: 'Labor', score: 75 },
-  { sector: 'Export', score: 90 },
-];
-
-const radarData = [
-  { subject: 'Liquidity', A: 120, B: 110, fullMark: 150 },
-  { subject: 'Solvency', A: 98, B: 130, fullMark: 150 },
-  { subject: 'Profitability', A: 86, B: 130, fullMark: 150 },
-  { subject: 'Efficiency', A: 99, B: 100, fullMark: 150 },
-  { subject: 'Growth', A: 85, B: 90, fullMark: 150 },
-  { subject: 'Compliance', A: 65, B: 85, fullMark: 150 },
-];
-
-export const RiskExplorer: React.FC = () => {
+export const RiskExplorer: React.FC<RiskExplorerProps> = ({ applicationId }) => {
   const [showComparison, setShowComparison] = useState(false);
+  const [app, setApp] = useState<any>(null);
+  const [loading, setLoading] = useState(true);
 
-  const revenueComparisonData = [
-    { month: 'Jan', revenueA: 400, revenueB: 380 },
-    { month: 'Feb', revenueA: 450, revenueB: 400 },
-    { month: 'Mar', revenueA: 420, revenueB: 410 },
-    { month: 'Apr', revenueA: 380, revenueB: 420 },
-    { month: 'May', revenueA: 390, revenueB: 430 },
-    { month: 'Jun', revenueA: 410, revenueB: 440 },
-  ];
+  useEffect(() => {
+    const loadData = async () => {
+      if (!applicationId) {
+        setLoading(false);
+        return;
+      }
+      setLoading(true);
+      try {
+        const response = await fetchApplicationDetails(applicationId);
+        if (response.success && response.data) {
+          setApp(response.data);
+        }
+      } catch (err) {
+        console.error('Error loading risk explorer details:', err);
+      } finally {
+        setLoading(false);
+      }
+    };
+    loadData();
+  }, [applicationId]);
+
+  if (!applicationId) {
+    return (
+      <div className="card-sage text-center py-16">
+        <p className="text-olive-detail text-base font-bold">No active application selected.</p>
+        <p className="text-xs text-olive-detail mt-2">Please select a corporate profile from the Loan Portfolio page.</p>
+      </div>
+    );
+  }
+
+  if (loading) {
+    return (
+      <div className="flex flex-col items-center justify-center py-32 gap-3">
+        <Loader2 className="animate-spin text-moss-accent" size={48} />
+        <p className="text-sm text-olive-detail">Retrieving risk telemetry...</p>
+      </div>
+    );
+  }
+
+  if (!app) {
+    return (
+      <div className="card-sage text-center py-16">
+        <p className="text-olive-detail">Risk Explorer data could not be loaded.</p>
+      </div>
+    );
+  }
+
+  const radarData = app.comparisonData && app.comparisonData.length > 0
+    ? app.comparisonData.map((d: any) => ({
+        subject: d.subject,
+        A: d.companyA !== undefined ? d.companyA : d.A,
+        B: d.companyB !== undefined ? d.companyB : d.B,
+        fullMark: d.fullMark || 150
+      }))
+    : [];
+
+  const revenueData = app.revenueData || [];
+  const cashFlowData = app.cashFlowData || [];
+  const sentimentData = app.sentimentData || [];
+
+  const revenueComparisonData = revenueData.map((d: any) => ({
+    month: d.month,
+    revenueA: d.revenue,
+    revenueB: d.peer
+  }));
 
   return (
     <div className="space-y-8 pb-12">
@@ -93,9 +121,9 @@ export const RiskExplorer: React.FC = () => {
       <AnimatePresence>
         {showComparison && (
           <RiskComparisonPanel 
-            companyA="Acme Mfg."
+            companyA={app.companyName}
             companyB="Industry Peer"
-            radarData={mockComparisonData}
+            radarData={app.comparisonData}
             revenueData={revenueComparisonData}
             onClose={() => setShowComparison(false)}
           />
@@ -118,7 +146,7 @@ export const RiskExplorer: React.FC = () => {
               <div className="flex items-center gap-4 text-xs font-bold">
                 <div className="flex items-center gap-1">
                   <div className="w-3 h-3 bg-forest-text rounded-full"></div>
-                  <span>Acme Mfg.</span>
+                  <span>{app.companyName}</span>
                 </div>
                 <div className="flex items-center gap-1">
                   <div className="w-3 h-3 bg-moss-accent rounded-full"></div>
@@ -133,7 +161,7 @@ export const RiskExplorer: React.FC = () => {
                   <PolarAngleAxis dataKey="subject" tick={{ fill: '#5F6F50', fontSize: 12 }} />
                   <PolarRadiusAxis angle={30} domain={[0, 150]} tick={false} axisLine={false} />
                   <Radar
-                    name="Acme Mfg."
+                    name={app.companyName}
                     dataKey="A"
                     stroke="#1D4128"
                     fill="#1D4128"
@@ -151,7 +179,7 @@ export const RiskExplorer: React.FC = () => {
               </ResponsiveContainer>
             </div>
             <p className="mt-4 text-xs text-olive-detail text-center leading-relaxed max-w-2xl mx-auto">
-              Acme Manufacturing shows superior liquidity and efficiency compared to the industry average, but lags in solvency and compliance metrics.
+              {app.companyName} shows custom risk positioning compared to the industry average across 6 core indicators.
             </p>
           </motion.div>
 
@@ -220,10 +248,10 @@ export const RiskExplorer: React.FC = () => {
             </motion.div>
           </div>
 
-          <RiskTimeline />
+          <RiskTimeline events={app.timelineEvents} />
           
           <InsightPriorityPanel 
-            insights={mockInsights} 
+            insights={app.insights || []} 
             onInsightClick={(targetId) => {
               const element = document.getElementById(targetId);
               if (element) {
@@ -236,8 +264,8 @@ export const RiskExplorer: React.FC = () => {
         </div>
 
         <div className="space-y-8">
-          <ConfidenceMeter confidence={94} />
-          <ScenarioSimulator initialScore={82} />
+          <ConfidenceMeter confidence={app.confidenceLevel} />
+          <ScenarioSimulator initialScore={app.riskScore} />
           
           {/* Sector Sentiment */}
           <motion.div 
@@ -267,15 +295,15 @@ export const RiskExplorer: React.FC = () => {
               evidence={{
                 source: "Business News Digest",
                 reference: "Sector Report Q1 2026",
-                confidence: 88,
-                model: "FinBERT Sentiment Engine"
+                confidence: app.confidenceLevel,
+                model: "Llama-3 Sentiment Oracle"
               }} 
             />
           </motion.div>
 
           <ModelInsightPanel 
-            modelName="XGBoost Risk Predictor"
-            confidence={94}
+            modelName="Llama-3 Risk Forecaster"
+            confidence={app.confidenceLevel}
             features={["Revenue Growth", "DSCR", "Sector Sentiment", "GST Compliance"]}
           />
         </div>

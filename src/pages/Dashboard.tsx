@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion } from 'motion/react';
 import { 
   TrendingUp, 
@@ -10,38 +10,68 @@ import {
   MapPin,
   DollarSign,
   ArrowUpRight,
-  ArrowDownRight,
   BrainCircuit,
-  Activity
+  Activity,
+  Loader2
 } from 'lucide-react';
 import { cn } from '../types';
+import { fetchApplicationDetails } from '../lib/axion';
 
-const riskIndicators = [
-  { label: "Financial Stability", score: 88, explanation: "Profit margins are healthy and debt is well-managed." },
-  { label: "Cash Flow Health", score: 72, explanation: "Daily transactions are steady, but seasonal dips occur." },
-  { label: "Management Strength", score: 94, explanation: "Leadership has a 15-year track record of growth." },
-  { label: "Market Risk", score: 65, explanation: "The sector is facing new regulations that might impact sales." }
-];
+interface DashboardProps {
+  applicationId: string;
+}
 
-const insights = [
-  { 
-    title: "Revenue Comparison", 
-    content: "GST filings show a 18% drop in revenue compared to industry peers in the last quarter.",
-    type: "negative" 
-  },
-  { 
-    title: "Supplier Dependency", 
-    content: "Supplier network analysis shows dependency on one major buyer for 60% of sales.",
-    type: "neutral" 
-  },
-  { 
-    title: "Legal Status", 
-    content: "No active litigation or legal disputes found in the last 5 years of records.",
-    type: "positive" 
+export const Dashboard: React.FC<DashboardProps> = ({ applicationId }) => {
+  const [app, setApp] = useState<any>(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const loadData = async () => {
+      if (!applicationId) {
+        setLoading(false);
+        return;
+      }
+      setLoading(true);
+      try {
+        const response = await fetchApplicationDetails(applicationId);
+        if (response.success && response.data) {
+          setApp(response.data);
+        }
+      } catch (err) {
+        console.error('Error fetching application details:', err);
+      } finally {
+        setLoading(false);
+      }
+    };
+    loadData();
+  }, [applicationId]);
+
+  if (!applicationId) {
+    return (
+      <div className="card-sage text-center py-16">
+        <p className="text-olive-detail text-base font-bold">No active application selected.</p>
+        <p className="text-xs text-olive-detail mt-2">Please select a corporate profile from the Loan Portfolio page.</p>
+      </div>
+    );
   }
-];
 
-export const Dashboard: React.FC = () => {
+  if (loading) {
+    return (
+      <div className="flex flex-col items-center justify-center py-32 gap-3">
+        <Loader2 className="animate-spin text-moss-accent" size={48} />
+        <p className="text-sm text-olive-detail">Retrieving credit snapshot...</p>
+      </div>
+    );
+  }
+
+  if (!app) {
+    return (
+      <div className="card-sage text-center py-16">
+        <p className="text-olive-detail">Credit application data could not be loaded.</p>
+      </div>
+    );
+  }
+
   return (
     <div className="space-y-8 pb-12">
       {/* Company Overview */}
@@ -52,7 +82,7 @@ export const Dashboard: React.FC = () => {
           </div>
           <div className="flex-1">
             <div className="flex flex-wrap items-center gap-3 mb-2">
-              <h1 className="text-3xl font-bold">Acme Manufacturing Ltd.</h1>
+              <h1 className="text-3xl font-bold">{app.companyName}</h1>
               <span className="px-3 py-1 bg-moss-accent/20 text-forest-text text-xs font-bold rounded-full uppercase tracking-wider">
                 Active Application
               </span>
@@ -60,38 +90,44 @@ export const Dashboard: React.FC = () => {
             <div className="flex flex-wrap gap-6 text-olive-detail">
               <div className="flex items-center gap-2">
                 <TrendingUp size={16} />
-                <span className="text-sm">Industrial Goods</span>
+                <span className="text-sm">{app.industry}</span>
               </div>
               <div className="flex items-center gap-2">
                 <MapPin size={16} />
-                <span className="text-sm">Mumbai, India</span>
+                <span className="text-sm">{app.location}</span>
               </div>
               <div className="flex items-center gap-2">
                 <DollarSign size={16} />
-                <span className="text-sm">Request: $2.5M</span>
+                <span className="text-sm">Request: ${(app.amount / 1000000).toFixed(1)}M</span>
               </div>
             </div>
           </div>
           <div className="text-right">
             <p className="text-xs text-olive-detail uppercase font-bold tracking-widest mb-1">Risk Score</p>
-            <p className="text-5xl font-bold text-forest-text">82<span className="text-xl text-olive-detail">/100</span></p>
+            <p className="text-5xl font-bold text-forest-text">
+              {app.riskScore || '--'}
+              <span className="text-xl text-olive-detail">/100</span>
+            </p>
           </div>
         </div>
 
-        <div className="card-sage bg-forest-text text-sage-bg border-none flex flex-col justify-between">
+        <div className="bg-forest-text text-sage-bg rounded-2xl p-6 border-none flex flex-col justify-between">
           <div>
             <h3 className="text-lg font-bold mb-2">AI Recommendation</h3>
-            <div className="flex items-center gap-2 text-moss-accent mb-4">
+            <div className={cn(
+              "flex items-center gap-2 mb-4",
+              app.riskScore > 65 ? "text-moss-accent" : "text-orange-300"
+            )}>
               <CheckCircle2 size={20} />
-              <span className="font-bold text-xl">Approve</span>
+              <span className="font-bold text-xl">{app.aiRecommendationTitle}</span>
             </div>
             <p className="text-sm text-sage-bg/70 leading-relaxed">
-              "Loan can be approved. Financial stability is strong and cash flow is consistent across multiple data points."
+              "{app.aiRecommendationNotes}"
             </p>
           </div>
-          <button className="mt-6 w-full py-3 bg-sage-bg text-forest-text rounded-xl font-bold hover:bg-white transition-colors">
-            Finalize Decision
-          </button>
+          <div className="mt-6 text-xs text-sage-bg/50">
+            Confidence: {app.confidenceLevel}% • Default Prob: {app.defaultProbability}%
+          </div>
         </div>
       </section>
 
@@ -101,34 +137,40 @@ export const Dashboard: React.FC = () => {
           <ShieldCheck size={20} className="text-moss-accent" />
           Risk Snapshot
         </h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {riskIndicators.map((risk, i) => (
-            <motion.div 
-              key={i}
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ delay: i * 0.1 }}
-              className="card-sage"
-            >
-              <div className="flex justify-between items-start mb-4">
-                <span className="text-sm font-bold uppercase tracking-tight text-olive-detail">{risk.label}</span>
-                <span className={cn(
-                  "text-2xl font-bold",
-                  risk.score > 80 ? "text-forest-text" : "text-moss-accent"
-                )}>{risk.score}%</span>
-              </div>
-              <div className="w-full bg-forest-text/5 h-1.5 rounded-full mb-4 overflow-hidden">
-                <motion.div 
-                  initial={{ width: 0 }}
-                  animate={{ width: `${risk.score}%` }}
-                  transition={{ duration: 1, delay: 0.5 }}
-                  className="bg-forest-text h-full rounded-full"
-                />
-              </div>
-              <p className="text-xs text-olive-detail leading-relaxed">{risk.explanation}</p>
-            </motion.div>
-          ))}
-        </div>
+        {app.riskIndicators && app.riskIndicators.length > 0 ? (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {app.riskIndicators.map((risk: any, i: number) => (
+              <motion.div 
+                key={i}
+                initial={{ opacity: 0, scale: 0.95 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ delay: i * 0.1 }}
+                className="card-sage"
+              >
+                <div className="flex justify-between items-start mb-4">
+                  <span className="text-sm font-bold uppercase tracking-tight text-olive-detail">{risk.label}</span>
+                  <span className={cn(
+                    "text-2xl font-bold",
+                    risk.score > 80 ? "text-forest-text" : "text-moss-accent"
+                  )}>{risk.score}%</span>
+                </div>
+                <div className="w-full bg-forest-text/5 h-1.5 rounded-full mb-4 overflow-hidden">
+                  <motion.div 
+                    initial={{ width: 0 }}
+                    animate={{ width: `${risk.score}%` }}
+                    transition={{ duration: 1, delay: 0.5 }}
+                    className="bg-forest-text h-full rounded-full"
+                  />
+                </div>
+                <p className="text-xs text-olive-detail leading-relaxed">{risk.explanation}</p>
+              </motion.div>
+            ))}
+          </div>
+        ) : (
+          <div className="card-sage py-8 text-center text-olive-detail text-sm">
+            No risk indicators generated. Start AI Analysis from Intake.
+          </div>
+        )}
       </section>
 
       {/* AI Insights */}
@@ -138,32 +180,38 @@ export const Dashboard: React.FC = () => {
             <BrainCircuit size={20} className="text-moss-accent" />
             AI Discovered Insights
           </h2>
-          <div className="space-y-4">
-            {insights.map((insight, i) => (
-              <motion.div 
-                key={i}
-                initial={{ opacity: 0, x: -20 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: 0.3 + i * 0.1 }}
-                className="card-sage flex gap-4"
-              >
-                <div className={cn(
-                  "w-10 h-10 rounded-full flex items-center justify-center shrink-0",
-                  insight.type === 'positive' ? "bg-forest-text/10 text-forest-text" :
-                  insight.type === 'negative' ? "bg-moss-accent/20 text-moss-accent" :
-                  "bg-olive-detail/10 text-olive-detail"
-                )}>
-                  {insight.type === 'positive' ? <CheckCircle2 size={20} /> :
-                   insight.type === 'negative' ? <AlertCircle size={20} /> :
-                   <Info size={20} />}
-                </div>
-                <div>
-                  <h4 className="font-bold text-sm mb-1">{insight.title}</h4>
-                  <p className="text-sm text-olive-detail leading-relaxed">{insight.content}</p>
-                </div>
-              </motion.div>
-            ))}
-          </div>
+          {app.insights && app.insights.length > 0 ? (
+            <div className="space-y-4">
+              {app.insights.map((insight: any, i: number) => (
+                <motion.div 
+                  key={i}
+                  initial={{ opacity: 0, x: -20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: 0.3 + i * 0.1 }}
+                  className="card-sage flex gap-4"
+                >
+                  <div className={cn(
+                    "w-10 h-10 rounded-full flex items-center justify-center shrink-0",
+                    insight.priority === 'critical' ? "bg-orange-800/10 text-orange-800" :
+                    insight.priority === 'important' ? "bg-moss-accent/20 text-forest-text" :
+                    "bg-olive-detail/10 text-olive-detail"
+                  )}>
+                    {insight.priority === 'critical' ? <AlertCircle size={20} /> :
+                     insight.priority === 'important' ? <Info size={20} /> :
+                     <CheckCircle2 size={20} />}
+                  </div>
+                  <div>
+                    <h4 className="font-bold text-sm mb-1">{insight.category} Insight</h4>
+                    <p className="text-sm text-olive-detail leading-relaxed">{insight.text}</p>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+          ) : (
+            <div className="card-sage py-8 text-center text-olive-detail text-sm">
+              No insights generated yet.
+            </div>
+          )}
         </div>
 
         <div className="card-sage flex flex-col justify-center items-center text-center p-12">
@@ -172,12 +220,13 @@ export const Dashboard: React.FC = () => {
           </div>
           <h3 className="text-2xl font-bold mb-4">Deep Analysis Required?</h3>
           <p className="text-olive-detail mb-8 max-w-sm">
-            Our AI suggests exploring the supplier network graph for potential contagion risks.
+            Explore stability radar, cash flow velocity and stress simulation variables.
           </p>
-          <button className="btn-secondary flex items-center gap-2">
-            Open Risk Explorer
-            <ArrowUpRight size={18} />
-          </button>
+          <div className="flex gap-4">
+            <span className="text-xs font-bold text-olive-detail bg-forest-text/5 px-3 py-1.5 rounded-lg">
+              Files: {app.uploadedFiles?.length || 0} Ingested
+            </span>
+          </div>
         </div>
       </section>
     </div>

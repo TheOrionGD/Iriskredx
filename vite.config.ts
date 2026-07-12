@@ -16,8 +16,17 @@ export default defineConfig(({mode}) => {
       },
     },
     server: {
+      watch: {
+        ignored: ['**/public/**']
+      },
+      proxy: {
+        '/api': {
+          target: `http://localhost:${env.PORT || '5000'}`,
+          changeOrigin: true,
+        }
+      },
       // HMR is disabled in AI Studio via DISABLE_HMR env var.
-      // Do not modifyâfile watching is disabled to prevent flickering during agent edits.
+      // Do not modify—file watching is disabled to prevent flickering during agent edits.
       hmr: process.env.DISABLE_HMR !== 'true',
     },
   };

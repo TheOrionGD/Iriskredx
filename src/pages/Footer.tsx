@@ -6,26 +6,31 @@ const footerData = [
         items: [
             {
                 title: "AI Risk Intelligence Engine",
+                link: "/platform-overview#ai-risk-intelligence-engine",
                 content:
                     "Core AI system that evaluates financial health, detects anomalies, and generates explainable credit risk scores."
             },
             {
                 title: "Credit Decision Modules",
+                link: "/platform-overview#credit-decision-modules",
                 content:
                     "Decision tools that calculate loan eligibility, limits, and risk-adjusted pricing using financial signals."
             },
             {
                 title: "Financial Data Connectors",
+                link: "/platform-overview#financial-data-connectors",
                 content:
                     "Automated ingestion of GST filings, bank statements, MCA records, and financial documents."
             },
             {
                 title: "Compliance & Audit Monitoring",
+                link: "/platform-overview#compliance-and-audit-monitoring",
                 content:
                     "Tracks regulatory compliance and audit logs required for lending transparency."
             },
             {
                 title: "Enterprise Security",
+                link: "/platform-overview#enterprise-security",
                 content:
                     "Secure infrastructure protecting financial data with encryption and strict access control."
             }
@@ -36,31 +41,37 @@ const footerData = [
         items: [
             {
                 title: "About IntelliCredit",
+                link: "/platform-overview#about-intellicredit",
                 content:
                     "Learn how IntelliCredit is transforming corporate credit analysis."
             },
             {
                 title: "AI Research",
+                link: "/platform-overview#ai-research",
                 content:
                     "Explore the machine learning systems behind IntelliCredit."
             },
             {
                 title: "Technology & Innovation",
+                link: "/platform-overview#technology-and-innovation",
                 content:
                     "Architecture and engineering behind the platform."
             },
             {
                 title: "Careers",
+                link: "/platform-overview#careers",
                 content:
                     "Join the team building financial intelligence platforms."
             },
             {
                 title: "Contact",
+                link: "/platform-overview#contact",
                 content:
                     "Reach the IntelliCredit team for demos or partnerships."
             },
             {
                 title: "Privacy Policy",
+                link: "/platform-overview#privacy-policy",
                 content:
                     "How we protect and handle financial data."
             }
@@ -77,7 +88,7 @@ const Footer = () => {
                     <div className="lg:col-span-5 flex flex-col gap-6">
                         <div className="flex items-center gap-3">
                             <img
-                                src="assets/logo.png"
+                                src="/logo.png"
                                 alt="IntelliCredit Logo"
                                 className="w-8 h-8 object-contain"
                                 onError={(e) => {
@@ -104,8 +115,9 @@ const Footer = () => {
                                     {section.items.map((item) => (
                                         <li key={item.title}>
                                             <a
+                                                href={item.link}
                                                 title={item.content}
-                                                className="hover:text-forest-text transition-colors"
+                                                className="hover:text-forest-text transition-colors cursor-pointer"
                                             >
                                                 {item.title}
                                             </a>

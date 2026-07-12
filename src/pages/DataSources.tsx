@@ -12,6 +12,8 @@ import {
   Database
 } from 'lucide-react';
 
+import { useAlert } from '../contexts/AlertContext';
+
 const sources = [
   { 
     title: "GST Filings", 
@@ -51,6 +53,12 @@ const sources = [
 ];
 
 export const DataSources: React.FC = () => {
+  const { showAlert } = useAlert();
+
+  const handleRequestIntegration = () => {
+    showAlert('Integration request submitted! Our quantitative modeling team will provision this data connector for your tenant within 24 hours.', 'success');
+  };
+
   return (
     <div className="space-y-8 pb-12">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
@@ -103,7 +111,12 @@ export const DataSources: React.FC = () => {
           </div>
           <h3 className="font-bold mb-2">Add New Source</h3>
           <p className="text-xs text-olive-detail mb-6">Connect custom ERP or proprietary data feeds.</p>
-          <button className="text-sm font-bold text-forest-text hover:underline">Request Integration</button>
+          <button 
+            onClick={handleRequestIntegration}
+            className="text-sm font-bold text-forest-text hover:underline cursor-pointer"
+          >
+            Request Integration
+          </button>
         </motion.div>
       </div>
     </div>

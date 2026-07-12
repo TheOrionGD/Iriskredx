@@ -65,20 +65,15 @@ const delay = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
  * Checks availability for all backend-dependent features.
  */
 export const fetchFeatureStatus = async (): Promise<ApiResponse<FeatureStatus>> => {
-    await delay(800);
     if (SIMULATE_OFFLINE) {
         return { success: false, error: 'Backend unreachable.' };
     }
-
-    // BACKEND INTEGRATION: Replace with `return fetch('/api/feature-status').then(r => r.json())`
-    return {
-        success: true,
-        data: {
-            'schedule-demo': true,
-            'user-feedback': true,
-            'advanced-analytics': false // simulated disabled feature
-        }
-    };
+    try {
+        const response = await fetch('/api/feature-status');
+        return await response.json();
+    } catch (err: any) {
+        return { success: false, error: err.message };
+    }
 };
 
 /**
@@ -86,10 +81,13 @@ export const fetchFeatureStatus = async (): Promise<ApiResponse<FeatureStatus>> 
  * Feature flag specific to the Schedule Demo feature.
  */
 export const fetchDemoConfig = async (): Promise<ApiResponse<{ enabled: boolean }>> => {
-    await delay(400);
     if (SIMULATE_OFFLINE) return { success: false, error: 'Offline' };
-
-    return { success: true, data: { enabled: true } };
+    try {
+        const response = await fetch('/api/demo-config');
+        return await response.json();
+    } catch (err: any) {
+        return { success: false, error: err.message };
+    }
 };
 
 /**
@@ -97,11 +95,13 @@ export const fetchDemoConfig = async (): Promise<ApiResponse<{ enabled: boolean 
  * Fetch available demo slots.
  */
 export const fetchDemoStatus = async (): Promise<ApiResponse<string[]>> => {
-    await delay(500);
     if (SIMULATE_OFFLINE) return { success: false, error: 'Offline' };
-
-    // BACKEND INTEGRATION: fetch('/api/demo-status')
-    return { success: true, data: ['10:00 AM', '1:00 PM', '3:30 PM'] };
+    try {
+        const response = await fetch('/api/demo-status');
+        return await response.json();
+    } catch (err: any) {
+        return { success: false, error: err.message };
+    }
 };
 
 /**
@@ -109,15 +109,17 @@ export const fetchDemoStatus = async (): Promise<ApiResponse<string[]>> => {
  * Submit demo request
  */
 export const submitDemoRequest = async (payload: { name: string, email: string, date: string }): Promise<ApiResponse> => {
-    await delay(1200);
     if (SIMULATE_OFFLINE) return { success: false, error: 'Connection failed. Please try again later.' };
-
-    if (!payload.email.includes('@')) {
-        return { success: false, error: 'Invalid email address provided.' };
+    try {
+        const response = await fetch('/api/schedule-demo', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+        });
+        return await response.json();
+    } catch (err: any) {
+        return { success: false, error: err.message };
     }
-
-    // BACKEND INTEGRATION: fetch('/api/schedule-demo', { method: 'POST', body: JSON.stringify(payload) })
-    return { success: true, data: { message: 'Demo scheduled successfully!' } };
 };
 
 /**
@@ -125,9 +127,139 @@ export const submitDemoRequest = async (payload: { name: string, email: string, 
  * General backend action handler
  */
 export const submitUserAction = async (actionType: string, payload: any): Promise<ApiResponse> => {
-    await delay(1000);
     if (SIMULATE_OFFLINE) return { success: false, error: 'Backend not connected.' };
-
-    // BACKEND INTEGRATION: fetch('/api/user-action', { method: 'POST', body: JSON.stringify({ actionType, ...payload }) })
-    return { success: true, data: { message: `Action ${actionType} processed.` } };
+    try {
+        const response = await fetch('/api/user-action', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ actionType, ...payload })
+        });
+        return await response.json();
+    } catch (err: any) {
+        return { success: false, error: err.message };
+    }
 };
+
+/**
+ * GET /api/applications
+ * Fetch list of all credit applications.
+ */
+export const fetchApplications = async (): Promise<ApiResponse<any[]>> => {
+    try {
+        const response = await fetch('/api/applications');
+        return await response.json();
+    } catch (err: any) {
+        return { success: false, error: err.message };
+    }
+};
+
+/**
+ * GET /api/applications/:id
+ * Fetch details of a single credit application.
+ */
+export const fetchApplicationDetails = async (id: string): Promise<ApiResponse<any>> => {
+    try {
+        const response = await fetch(`/api/applications/${id}`);
+        return await response.json();
+    } catch (err: any) {
+        return { success: false, error: err.message };
+    }
+};
+
+/**
+ * POST /api/applications
+ * Create a new credit application.
+ */
+export const createApplication = async (payload: { companyName: string; industry: string; location: string; amount: number }): Promise<ApiResponse<any>> => {
+    try {
+        const response = await fetch('/api/applications', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+        });
+        return await response.json();
+    } catch (err: any) {
+        return { success: false, error: err.message };
+    }
+};
+
+/**
+ * POST /api/applications/:id/analyze
+ * Trigger AI document analysis and stress testing pipeline.
+ */
+export const startApplicationAnalysis = async (id: string, files: { name: string; size: string; type: string }[]): Promise<ApiResponse<any>> => {
+    try {
+        const response = await fetch(`/api/applications/${id}/analyze`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ files })
+        });
+        return await response.json();
+    } catch (err: any) {
+        return { success: false, error: err.message };
+    }
+};
+
+/**
+ * POST /api/applications/:id/decision
+ * Submit credit decision parameters and custom covenants.
+ */
+export const submitCreditDecision = async (id: string, payload: {
+    decision: 'approve' | 'reject' | 'review';
+    decisionNotes: string;
+    suggestedConditions?: string[];
+    interestRate?: number;
+    tenure?: number;
+    processingFee?: number;
+}): Promise<ApiResponse<any>> => {
+    try {
+        const response = await fetch(`/api/applications/${id}/decision`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+        });
+        return await response.json();
+    } catch (err: any) {
+        return { success: false, error: err.message };
+    }
+};
+
+/**
+ * GET /api/audit-logs
+ * Fetch audit log activity logs.
+ */
+export const fetchAuditLogs = async (): Promise<ApiResponse<any[]>> => {
+    try {
+        const response = await fetch('/api/audit-logs');
+        return await response.json();
+    } catch (err: any) {
+        return { success: false, error: err.message };
+    }
+};
+
+/**
+ * GET /api/notifications
+ * Fetch system notifications list.
+ */
+export const fetchNotifications = async (): Promise<ApiResponse<any[]>> => {
+    try {
+        const response = await fetch('/api/notifications');
+        return await response.json();
+    } catch (err: any) {
+        return { success: false, error: err.message };
+    }
+};
+
+/**
+ * POST /api/notifications/:id/read
+ * Mark a notification as read.
+ */
+export const markNotificationAsRead = async (id: string): Promise<ApiResponse<any>> => {
+    try {
+        const response = await fetch(`/api/notifications/${id}/read`, { method: 'POST' });
+        return await response.json();
+    } catch (err: any) {
+        return { success: false, error: err.message };
+    }
+};
+

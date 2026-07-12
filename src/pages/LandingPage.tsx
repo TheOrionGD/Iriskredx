@@ -18,7 +18,16 @@ import {
   ChevronRight,
   Lock,
   Search,
-  FileText
+  FileText,
+  BrainCircuit,
+  Sparkles,
+  TrendingUp,
+  AlertTriangle,
+  GitBranch,
+  Layers,
+  ShieldAlert,
+  Clock,
+  CheckCircle
 } from 'lucide-react';
 
 interface LandingPageProps {
@@ -91,36 +100,8 @@ const businessImpacts = [
 export const LandingPage: React.FC<LandingPageProps> = ({ onStart }) => {
   return (
     <div className="min-h-screen bg-sage-bg text-forest-text font-sans selection:bg-moss-accent/30">
-      {/* Navigation */}
-      <nav className="fixed top-0 w-full z-50 bg-sage-bg/90 backdrop-blur-md border-b border-forest-text/5 px-6 lg:px-12 py-5">
-        <div className="max-w-7xl mx-auto flex justify-between items-center">
-          <div className="flex items-center gap-3">
-            <img
-              src="assets/logo.png"
-              alt="IntelliCredit Logo"
-              className="w-9 h-9 object-contain"
-              onError={(e) => {
-                (e.target as HTMLImageElement).src = "https://upload.wikimedia.org/wikipedia/commons/1/1f/IntelliCredit.png";
-              }}
-            />
-            <span className="font-bold text-xl tracking-tight">IntelliCredit</span>
-          </div>
-          <div className="hidden md:flex items-center gap-10 text-sm font-semibold text-olive-detail uppercase tracking-wider">
-            <a href="#overview" className="hover:text-forest-text transition-colors">Platform</a>
-            <a href="#modules" className="hover:text-forest-text transition-colors">Intelligence</a>
-            <a href="#capabilities" className="hover:text-forest-text transition-colors">Capabilities</a>
-            <button
-              onClick={onStart}
-              className="bg-forest-text text-sage-bg px-6 py-2.5 rounded-lg hover:opacity-95 transition-all shadow-lg shadow-forest-text/10"
-            >
-              Access Platform
-            </button>
-          </div>
-        </div>
-      </nav>
-
       {/* 1. Hero Section */}
-      <section className="relative pt-32 pb-24 px-6 lg:px-12 max-w-7xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-12 lg:gap-8 min-h-screen">
+      <section className="relative pt-16 pb-24 px-6 lg:px-12 max-w-7xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-12 lg:gap-8 min-h-screen">
         <div className="w-full lg:w-[50%] flex-shrink-0 z-10">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -156,12 +137,15 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onStart }) => {
         {/* Right Column: Demo Video */}
         <div className="w-full lg:w-1/2 flex-shrink-0 relative group">
           <div className="relative aspect-video bg-forest-text/5 rounded-[40px] overflow-hidden shadow-2xl border border-forest-text/5 group-hover:shadow-forest-text/10 transition-all duration-300">
-            <iframe
-              src="https://player.cloudinary.com/embed/?cloud_name=dhpwd7uta&public_id=demo-video_m5cofq"
-              className="w-full h-full"
-              allow="autoplay; fullscreen; encrypted-media; picture-in-picture"
-              allowFullScreen
-            ></iframe>
+            <video
+              src="/demo-video.mp4"
+              className="w-full h-full object-cover"
+              controls
+              autoPlay
+              muted
+              loop
+              playsInline
+            />
           </div>
           {/* Decorative elements around video */}
           <div className="absolute -top-10 -right-10 w-40 h-40 bg-moss-accent/5 rounded-full blur-3xl -z-10" />
@@ -173,228 +157,469 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onStart }) => {
         <div className="absolute top-1/2 right-0 -translate-y-1/2 w-1/3 h-2/3 bg-gradient-to-l from-moss-accent/5 to-transparent pointer-events-none blur-3xl rounded-full" />
       </section>
 
-      {/* Video Demo Section Moved to Hero */}
+      {/* ==================== STORYTELLING NARRATIVE SCROLL-DOWN ==================== */}
 
-      {/* 2. Platform Overview */}
-      <section id="overview" className="py-32 bg-white/40 border-y border-forest-text/5">
+      {/* CHAPTER 01: THE CRISIS */}
+      <section id="chapter-01" className="py-32 border-y border-forest-text/10 bg-white/50 backdrop-blur-md relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-6 lg:px-12">
-          <div className="grid lg:grid-cols-2 gap-24 items-center">
-            <div>
-              <h2 className="text-4xl lg:text-5xl font-bold mb-8 tracking-tight">
-                Institutional-Grade <br /> Risk Intelligence
-              </h2>
-              <p className="text-xl text-olive-detail leading-relaxed mb-10">
-                Traditional credit analysis is manual, slow, and often misses non-linear risk signals. IntelliCredit bridges this gap by integrating multi-dimensional data sources into a unified, high-fidelity decision engine.
-              </p>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                {[
-                  { icon: Search, label: "Deep Signal Detection", desc: "Identify risks hidden in unstructured data." },
-                  { icon: FileText, label: "Automated Analysis", desc: "Process complex filings in seconds." },
-                  { icon: Lock, label: "Enterprise Security", desc: "AES-256 encrypted data processing." },
-                  { icon: CheckCircle2, label: "Audit-Ready Logs", desc: "Full transparency for every decision." }
-                ].map((item, i) => (
-                  <div key={i} className="flex flex-col gap-3">
-                    <div className="w-10 h-10 bg-forest-text/5 rounded-lg flex items-center justify-center">
-                      <item.icon className="text-moss-accent" size={20} />
-                    </div>
-                    <h4 className="font-bold text-sm uppercase tracking-wider">{item.label}</h4>
-                    <p className="text-xs text-olive-detail leading-relaxed">{item.desc}</p>
-                  </div>
-                ))}
-              </div>
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-100px" }}
+            className="text-center max-w-3xl mx-auto mb-20 space-y-4"
+          >
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-orange-800/10 text-orange-800 text-xs font-mono font-bold tracking-widest uppercase">
+              <AlertTriangle size={14} />
+              <span>Chapter 01 // The Underwriting Crisis</span>
             </div>
-            <div className="relative">
-              <div className="bg-forest-text p-12 rounded-[40px] text-sage-bg relative overflow-hidden shadow-2xl">
-                <div className="relative z-10">
-                  <div className="text-6xl font-bold mb-2">98.4%</div>
-                  <div className="text-sm opacity-60 uppercase tracking-[0.2em] mb-12">Decision Accuracy Rate</div>
-                  <div className="space-y-6">
-                    <div className="h-2 w-full bg-sage-bg/10 rounded-full overflow-hidden">
-                      <div className="h-full bg-moss-accent w-[98.4%]" />
-                    </div>
-                    <div className="flex justify-between text-xs font-mono opacity-50">
-                      <span>MODEL_CONFIDENCE</span>
-                      <span>HIGH_STABILITY</span>
-                    </div>
-                  </div>
+            <h2 className="text-4xl lg:text-6xl font-extrabold tracking-tight text-forest-text">
+              Why 32% of Commercial Defaults Go Undetected by Spreadsheets
+            </h2>
+            <p className="text-olive-detail text-lg lg:text-xl leading-relaxed">
+              For decades, credit risk committees have relied on historical balance sheets, static bureau scores, and manual PDF scraping. By the time a corporate borrower submits audited annual reports, circular trading and cash drain have already occurred.
+            </p>
+          </motion.div>
+
+          <div className="grid lg:grid-cols-2 gap-12 items-stretch">
+            {/* The Old Way */}
+            <motion.div
+              initial={{ opacity: 0, x: -30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, margin: "-100px" }}
+              className="bg-red-950/5 border border-red-900/15 rounded-3xl p-8 lg:p-10 flex flex-col justify-between space-y-8"
+            >
+              <div className="space-y-4">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-mono font-bold uppercase tracking-wider text-red-800 bg-red-900/10 px-3 py-1 rounded-full">The Legacy Spreadsheet Way</span>
+                  <Clock size={20} className="text-red-800 opacity-60" />
                 </div>
-                <div className="absolute -bottom-10 -right-10 w-64 h-64 bg-moss-accent/20 rounded-full blur-3xl" />
+                <h3 className="text-2xl font-bold text-forest-text">Manual, Fragmented & Backward-Looking</h3>
+                <p className="text-olive-detail/90 text-sm leading-relaxed">
+                  Credit analysts spend 3 to 4 weeks stitching together 12 months of PDF bank statements and Excel balance sheets. Hidden liabilities and related-party circular transactions remain virtually invisible.
+                </p>
               </div>
-              <div className="absolute -top-12 -left-12 bg-white p-8 rounded-3xl border border-forest-text/5 shadow-xl hidden lg:block">
-                <Activity className="text-moss-accent mb-4" size={32} />
-                <div className="text-2xl font-bold">10k+</div>
-                <div className="text-[10px] uppercase tracking-widest opacity-50">Scenarios Tested</div>
+
+              <ul className="space-y-3.5 border-t border-red-900/10 pt-6">
+                {[
+                  "3 to 4 weeks average turnaround per corporate proposal",
+                  "Static yearly audits blind to intra-month liquidity shocks",
+                  "No automated cross-verification against GSTN return mismatches",
+                  "Subjective Excel scoring with high human error variance"
+                ].map((item, idx) => (
+                  <li key={idx} className="flex items-start gap-3 text-xs font-medium text-olive-detail">
+                    <div className="w-5 h-5 rounded-full bg-red-900/10 text-red-800 flex items-center justify-center flex-shrink-0 mt-0.5 font-bold">✕</div>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </motion.div>
+
+            {/* The IntelliCredit Way */}
+            <motion.div
+              initial={{ opacity: 0, x: 30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, margin: "-100px" }}
+              className="bg-forest-text text-sage-bg border border-moss-accent/20 rounded-3xl p-8 lg:p-10 flex flex-col justify-between shadow-2xl relative overflow-hidden"
+            >
+              <div className="space-y-4 relative z-10">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-mono font-bold uppercase tracking-wider text-moss-accent bg-moss-accent/15 px-3 py-1 rounded-full">The IntelliCredit AI Way</span>
+                  <Sparkles size={20} className="text-moss-accent" />
+                </div>
+                <h3 className="text-2xl font-bold text-sage-bg">Real-Time, Multi-Dimensional & Explainable</h3>
+                <p className="text-sage-bg/80 text-sm leading-relaxed">
+                  Our neural engine connects directly to Account Aggregators, GST portals, and core banking feeds. In under 1.2 seconds, it synthesizes thousands of cash flows into transparent SHAP risk memos.
+                </p>
               </div>
-            </div>
+
+              <ul className="space-y-3.5 border-t border-sage-bg/10 pt-6 relative z-10">
+                {[
+                  "< 1.2 seconds real-time evaluation of multi-crore proposals",
+                  "99.4% accuracy in detecting circular trading & turnover inflation",
+                  "Automated GSTR-1 vs GSTR-3B vs bank credit reconciliation",
+                  "Explainable AI feature weights for every single score contribution"
+                ].map((item, idx) => (
+                  <li key={idx} className="flex items-start gap-3 text-xs font-medium text-sage-bg/90">
+                    <div className="w-5 h-5 rounded-full bg-moss-accent text-forest-text flex items-center justify-center flex-shrink-0 mt-0.5 font-bold">✓</div>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+              <div className="absolute -bottom-16 -right-16 w-64 h-64 bg-moss-accent/15 rounded-full blur-3xl pointer-events-none" />
+            </motion.div>
           </div>
         </div>
       </section>
 
-      {/* 3. Core Intelligence Modules */}
-      <section id="modules" className="py-40 px-6 lg:px-12 max-w-7xl mx-auto">
-        <div className="text-center mb-24">
-          <h2 className="text-4xl lg:text-6xl font-bold mb-8 tracking-tight">Core Intelligence Modules</h2>
-          <p className="text-olive-detail max-w-2xl mx-auto text-xl font-light leading-relaxed">
-            Our platform utilizes a suite of specialized AI engines that work in parallel to provide a 360-degree view of corporate risk.
+      {/* CHAPTER 02: THE BREAKTHROUGH */}
+      <section id="chapter-02" className="py-32 px-6 lg:px-12 max-w-7xl mx-auto">
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-100px" }}
+          className="text-center max-w-3xl mx-auto mb-20 space-y-4"
+        >
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-moss-accent/15 text-moss-accent text-xs font-mono font-bold tracking-widest uppercase">
+            <Layers size={14} />
+            <span>Chapter 02 // The Breakthrough</span>
+          </div>
+          <h2 className="text-4xl lg:text-6xl font-extrabold tracking-tight text-forest-text">
+            Synthesizing 50+ Institutional Feeds in Real-Time
+          </h2>
+          <p className="text-olive-detail text-lg lg:text-xl leading-relaxed">
+            IntelliCredit is not just a reporting dashboard; it is an autonomous data ingestion pipeline. We connect directly to institutional registries and live banking rails to construct an explainable digital twin of every borrower.
           </p>
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
-          {modules.map((module, i) => (
+        </motion.div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+          {[
+            {
+              icon: Database,
+              title: "Account Aggregator Feeds",
+              badge: "Live Banking",
+              desc: "Consolidates multi-bank current and cash credit account statements with automated anomaly detection on daily closing balances."
+            },
+            {
+              icon: FileText,
+              title: "GST & Revenue Cross-Match",
+              badge: "Tax Verification",
+              desc: "Reconciles GSTR-1, GSTR-2A, and GSTR-3B filings against actual bank credit inflows to flag inflated turnover."
+            },
+            {
+              icon: Search,
+              title: "MCA-21 & Statutory Sweeps",
+              badge: "Registry Audit",
+              desc: "Performs real-time sweeps across e-Courts, NCLT insolvency notices, EPF defaults, and director cross-holdings."
+            },
+            {
+              icon: TrendingUp,
+              title: "Macro & Sectoral Matrix",
+              badge: "Stress Testing",
+              desc: "Adjusts probability of default (PD) using live repo rates, commodity price volatility, and sector-specific headwinds."
+            }
+          ].map((pillar, i) => (
             <motion.div
               key={i}
-              whileHover={{ y: -8 }}
-              className="p-10 bg-white border border-forest-text/5 rounded-[40px] hover:shadow-2xl hover:shadow-forest-text/5 transition-all group"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-100px" }}
+              transition={{ delay: i * 0.1 }}
+              className="bg-white/80 border border-forest-text/10 rounded-3xl p-7 flex flex-col justify-between hover:shadow-xl hover:border-moss-accent/40 transition-all space-y-6 group"
             >
-              <div className="w-16 h-16 bg-forest-text/5 rounded-2xl flex items-center justify-center mb-8 group-hover:bg-moss-accent/10 transition-colors">
-                <module.icon className="text-forest-text group-hover:text-moss-accent transition-colors" size={32} />
+              <div className="space-y-4">
+                <div className="flex items-center justify-between">
+                  <div className="w-12 h-12 rounded-2xl bg-forest-text/5 text-forest-text flex items-center justify-center group-hover:bg-forest-text group-hover:text-moss-accent transition-colors">
+                    <pillar.icon size={22} />
+                  </div>
+                  <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-olive-detail bg-sage-bg px-2.5 py-1 rounded-md border border-forest-text/5">{pillar.badge}</span>
+                </div>
+                <h3 className="text-lg font-bold text-forest-text leading-snug">{pillar.title}</h3>
+                <p className="text-xs text-olive-detail leading-relaxed">{pillar.desc}</p>
               </div>
-              <h3 className="text-2xl font-bold mb-5 tracking-tight">{module.title}</h3>
-              <p className="text-olive-detail leading-relaxed">
-                {module.desc}
-              </p>
+              <div className="pt-4 border-t border-forest-text/5 flex items-center gap-1.5 text-[11px] font-bold text-moss-accent">
+                <span>Direct API Shard</span>
+                <ChevronRight size={14} />
+              </div>
             </motion.div>
           ))}
         </div>
       </section>
 
-      {/* 4. How the System Works */}
-      <section className="py-40 bg-forest-text text-sage-bg overflow-hidden relative">
+      {/* CHAPTER 03: THE 10-ENGINE CORE */}
+      <section id="chapter-03" className="py-32 bg-forest-text text-sage-bg relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
-          <div className="text-center mb-24">
-            <h2 className="text-4xl lg:text-6xl font-bold mb-8 tracking-tight">The Intelligence Pipeline</h2>
-            <p className="text-sage-bg/60 max-w-2xl mx-auto text-xl font-light">
-              A structured approach to transforming raw data into actionable lending decisions.
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-100px" }}
+            className="text-center max-w-3xl mx-auto mb-20 space-y-4"
+          >
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-moss-accent/20 text-moss-accent text-xs font-mono font-bold tracking-widest uppercase">
+              <BrainCircuit size={14} />
+              <span>Chapter 03 // The 10-Engine Core</span>
+            </div>
+            <h2 className="text-4xl lg:text-6xl font-extrabold tracking-tight text-sage-bg">
+              An Orchestra of Specialized Quantitative ML Models
+            </h2>
+            <p className="text-sage-bg/70 text-lg lg:text-xl leading-relaxed">
+              Instead of relying on a opaque single score, IntelliCredit executes ten specialized neural and statistical engines in parallel. Every risk decision generates transparent SHAP feature weight attributions.
             </p>
-          </div>
+          </motion.div>
 
-          <div className="flex flex-col lg:flex-row justify-between items-start gap-16 lg:gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {[
-              { step: "01", label: "Data Ingestion", desc: "Consolidating financial, operational, and market data from 50+ sources." },
-              { step: "02", label: "AI Analysis", desc: "Parallel processing through specialized risk modules and neural networks." },
-              { step: "03", label: "Risk Scoring", desc: "Generating multi-dimensional credit risk profiles with explainable AI." },
-              { step: "04", label: "Lending Decision", desc: "Final automated recommendation with a comprehensive audit trail." }
-            ].map((item, i) => (
-              <React.Fragment key={i}>
-                <div className="flex flex-col items-start max-w-xs">
-                  <div className="text-6xl font-bold text-moss-accent/20 mb-8 font-mono tracking-tighter">{item.step}</div>
-                  <h4 className="text-2xl font-bold mb-4">{item.label}</h4>
-                  <p className="text-sage-bg/50 leading-relaxed">{item.desc}</p>
-                </div>
-                {i < 3 && (
-                  <div className="hidden lg:block pt-16">
-                    <ChevronRight className="text-moss-accent/20" size={40} />
-                  </div>
-                )}
-              </React.Fragment>
-            ))}
-          </div>
-        </div>
-        {/* Abstract Background Pattern */}
-        <div className="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-moss-accent/5 to-transparent pointer-events-none" />
-      </section>
-
-      {/* 5. Key Capabilities */}
-      <section id="capabilities" className="py-40 px-6 lg:px-12 max-w-7xl mx-auto">
-        <div className="grid lg:grid-cols-2 gap-32 items-center">
-          <div className="order-2 lg:order-1">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
-              {capabilities.map((cap, i) => (
-                <div key={i} className="p-8 bg-white/60 border border-forest-text/5 rounded-3xl hover:bg-white transition-colors">
-                  <cap.icon className="text-moss-accent mb-6" size={28} />
-                  <h4 className="text-xl font-bold mb-3">{cap.title}</h4>
-                  <p className="text-sm text-olive-detail leading-relaxed">{cap.desc}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-          <div className="order-1 lg:order-2">
-            <h2 className="text-4xl lg:text-6xl font-bold mb-10 tracking-tight">Unmatched <br /> Analytical Depth</h2>
-            <p className="text-xl text-olive-detail leading-relaxed mb-12 font-light">
-              Our platform goes beyond balance sheets. We analyze the entire ecosystem surrounding a business to identify risks that traditional models overlook.
-            </p>
-            <button
-              onClick={onStart}
-              className="btn-primary flex items-center gap-3 group text-lg px-8 py-4"
-            >
-              Learn More About Capabilities
-              <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform" />
-            </button>
-          </div>
-        </div>
-      </section>
-
-      {/* 6. Business Impact */}
-      <section className="py-40 bg-white/40 border-y border-forest-text/5">
-        <div className="max-w-7xl mx-auto px-6 lg:px-12">
-          <div className="text-center mb-24">
-            <h2 className="text-4xl lg:text-5xl font-bold mb-8 tracking-tight">Measurable Business Impact</h2>
-            <p className="text-olive-detail max-w-2xl mx-auto text-xl font-light">
-              Empowering financial institutions to scale their lending operations with confidence.
-            </p>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
-            {businessImpacts.map((impact, i) => (
-              <div key={i} className="text-center p-10 border-r border-forest-text/5 last:border-0">
-                <div className="text-moss-accent font-bold text-lg mb-6 uppercase tracking-[0.2em]">{impact.title}</div>
-                <p className="text-olive-detail leading-relaxed font-medium">{impact.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 7. Technology & Innovation */}
-      <section className="py-40 px-6 lg:px-12 max-w-7xl mx-auto">
-        <div className="bg-forest-text rounded-[64px] p-16 lg:p-24 text-sage-bg relative overflow-hidden shadow-2xl">
-          <div className="relative z-10 max-w-3xl">
-            <h2 className="text-4xl lg:text-6xl font-bold mb-10 tracking-tight">Built on Advanced Research</h2>
-            <p className="text-xl text-sage-bg/70 leading-relaxed mb-12 font-light">
-              IntelliCredit is the result of years of engineering in financial technology and machine learning. Our proprietary models are trained on vast datasets of corporate performance, economic cycles, and network behaviors to ensure the highest level of predictive accuracy.
-            </p>
-            <div className="flex flex-wrap gap-12">
-              <div className="flex flex-col">
-                <span className="text-moss-accent font-bold text-3xl">Proprietary</span>
-                <span className="text-xs uppercase tracking-[0.2em] opacity-50 mt-2">AI Models</span>
-              </div>
-              <div className="flex flex-col">
-                <span className="text-moss-accent font-bold text-3xl">AES-256</span>
-                <span className="text-xs uppercase tracking-[0.2em] opacity-50 mt-2">Data Security</span>
-              </div>
-              <div className="flex flex-col">
-                <span className="text-moss-accent font-bold text-3xl">SOC2</span>
-                <span className="text-xs uppercase tracking-[0.2em] opacity-50 mt-2">Compliance Ready</span>
-              </div>
-            </div>
-          </div>
-          {/* Decorative Graphic */}
-          <div className="absolute top-0 right-0 w-1/2 h-full bg-moss-accent/10 blur-3xl rounded-full -mr-32 -mt-32" />
-        </div>
-      </section>
-
-      {/* 8. Call To Action */}
-      <section className="pt-32 pb-24 px-6 lg:px-12 text-center">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="max-w-4xl mx-auto"
-        >
-          <h2 className="text-5xl lg:text-7xl font-bold mb-10 tracking-tight">Ready to transform your <br /> credit decisioning?</h2>
-          <p className="text-2xl text-olive-detail mb-16 max-w-2xl mx-auto font-light leading-relaxed">
-            Join leading financial institutions using IntelliCredit to drive faster, safer, and more profitable lending.
-          </p>
-          <div className="flex flex-col lg:flex-row gap-12 justify-center items-center mt-12 w-full">
-            <div className="flex flex-col gap-6 text-left max-w-sm">
-              <h3 className="text-3xl font-bold tracking-tight">Prefer a guided walkthrough?</h3>
-              <p className="text-olive-detail leading-relaxed">Schedule a personalized 1-on-1 session with our product experts to see how IntelliCredit handles complex financial modeling.</p>
-              <button
-                onClick={onStart}
-                className="btn-primary text-xl px-10 py-5 w-fit shadow-2xl shadow-forest-text/20 mt-4"
+              {
+                title: "Cash Flow & Liquidity Engine",
+                metric: "99.4% Accuracy",
+                desc: "Evaluates working capital turnover, cash conversion cycles, and seasonal working capital gaps across multi-year statements."
+              },
+              {
+                title: "Circular Trading & Fraud Radar",
+                metric: "Graph Neural Net",
+                desc: "Maps multi-tier transaction networks to uncover artificial turnover loops and undeclared related-party funnels."
+              },
+              {
+                title: "Tax & Statutory Compliance Check",
+                metric: "Real-Time API",
+                desc: "Verifies GSTR-2A vs 3B input tax credit claims and confirms zero statutory dues across EPF and customs databases."
+              },
+              {
+                title: "Collateral & LTV Valuation Matrix",
+                metric: "Dynamic Haircut",
+                desc: "Calculates real-time liquidation value of pledged property, machinery, and inventory against market volatility."
+              },
+              {
+                title: "Management & Promoters Audit",
+                metric: "Network Analysis",
+                desc: "Scans promoter track records, cross-directorships in defaulted companies, and CIBIL corporate credit ratings."
+              },
+              {
+                title: "Risk-Adjusted Pricing Calculator",
+                metric: "SHAP Explainable",
+                desc: "Computes optimal interest rate spreads and RAROC (Risk-Adjusted Return on Capital) based on exact PD/LGD models."
+              }
+            ].map((engine, idx) => (
+              <motion.div
+                key={idx}
+                initial={{ opacity: 0, scale: 0.96 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true, margin: "-100px" }}
+                transition={{ delay: idx * 0.08 }}
+                className="bg-sage-bg/5 border border-sage-bg/15 rounded-3xl p-8 hover:bg-sage-bg/10 hover:border-moss-accent transition-all flex flex-col justify-between space-y-6 group"
               >
-                Access Platform Instantly
-              </button>
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-mono text-moss-accent font-bold tracking-wider uppercase">Engine #{idx + 1}</span>
+                    <span className="px-3 py-1 bg-moss-accent/20 text-moss-accent text-[11px] font-mono font-bold rounded-full">{engine.metric}</span>
+                  </div>
+                  <h3 className="text-xl font-bold text-sage-bg tracking-tight">{engine.title}</h3>
+                  <p className="text-sage-bg/70 text-xs leading-relaxed">{engine.desc}</p>
+                </div>
+                <div className="pt-4 border-t border-sage-bg/10 flex items-center justify-between text-xs font-mono text-sage-bg/50">
+                  <span>SHAP_XAI_READY</span>
+                  <CheckCircle size={14} className="text-moss-accent" />
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+        <div className="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-moss-accent/5 to-transparent pointer-events-none blur-3xl" />
+      </section>
+
+      {/* CHAPTER 04: THE AUTONOMOUS PIPELINE */}
+      <section id="chapter-04" className="py-32 px-6 lg:px-12 max-w-7xl mx-auto">
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-100px" }}
+          className="text-center max-w-3xl mx-auto mb-20 space-y-4"
+        >
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-moss-accent/15 text-moss-accent text-xs font-mono font-bold tracking-widest uppercase">
+            <GitBranch size={14} />
+            <span>Chapter 04 // The Autonomous Pipeline</span>
+          </div>
+          <h2 className="text-4xl lg:text-6xl font-extrabold tracking-tight text-forest-text">
+            Watch Raw Data Transform into Audit-Ready Memos
+          </h2>
+          <p className="text-olive-detail text-lg lg:text-xl leading-relaxed">
+            How does a 500-page corporate loan proposal turn into a definitive credit decision in under 1.2 seconds? Scroll down through the 4 deterministic stages of our institutional pipeline.
+          </p>
+        </motion.div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 relative">
+          {[
+            {
+              step: "01",
+              title: "Secure Ingestion",
+              desc: "Automated retrieval of bank statements, GST filings, and MCA records via encrypted Account Aggregator APIs."
+            },
+            {
+              step: "02",
+              title: "Parallel AI Analysis",
+              desc: "Simultaneous execution across all 10 neural risk engines to detect non-linear cash flow anomalies."
+            },
+            {
+              step: "03",
+              title: "SHAP Attribution",
+              desc: "Exact calculation of positive and negative feature weights with complete explainable transparency."
+            },
+            {
+              step: "04",
+              title: "Audit Decisioning",
+              desc: "Generation of cryptographic, tamper-proof underwriting memos compliant with RBI digital lending guidelines."
+            }
+          ].map((stage, i) => (
+            <motion.div
+              key={i}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-100px" }}
+              transition={{ delay: i * 0.12 }}
+              className="bg-white/80 border border-forest-text/10 rounded-3xl p-8 flex flex-col justify-between space-y-6 relative group shadow-lg"
+            >
+              <div className="space-y-4">
+                <div className="text-5xl font-extrabold font-mono text-moss-accent/30 group-hover:text-moss-accent transition-colors">
+                  {stage.step}
+                </div>
+                <h3 className="text-xl font-bold text-forest-text">{stage.title}</h3>
+                <p className="text-xs text-olive-detail leading-relaxed">{stage.desc}</p>
+              </div>
+              <div className="pt-4 border-t border-forest-text/5 flex items-center justify-between text-[11px] font-mono text-forest-text font-bold">
+                <span>STAGE_{stage.step}_VERIFIED</span>
+                <CheckCircle2 size={16} className="text-moss-accent" />
+              </div>
+            </motion.div>
+          ))}
+        </div>
+      </section>
+
+      {/* CHAPTER 05: INSTITUTIONAL SECURITY & ISOLATION */}
+      <section id="chapter-05" className="py-32 bg-white/50 border-y border-forest-text/10">
+        <div className="max-w-7xl mx-auto px-6 lg:px-12">
+          <div className="grid lg:grid-cols-2 gap-16 items-center">
+            <motion.div
+              initial={{ opacity: 0, x: -30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, margin: "-100px" }}
+              className="space-y-6"
+            >
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-forest-text/5 text-forest-text text-xs font-mono font-bold tracking-widest uppercase">
+                <ShieldCheck size={14} className="text-moss-accent" />
+                <span>Chapter 05 // Enterprise Security</span>
+              </div>
+              <h2 className="text-4xl lg:text-5xl font-extrabold tracking-tight text-forest-text">
+                Zero Data Leakage Across Customer Bank Partitions
+              </h2>
+              <p className="text-olive-detail text-lg leading-relaxed">
+                Built specifically for Tier-1 Banks, NBFCs, and Global Fintechs. Every customer institution is provisioned with an isolated multi-tenant partition. Borrower financial records are never mixed, never shared, and never monetized across tenants.
+              </p>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-4">
+                {[
+                  { icon: Lock, title: "AES-256 Encryption", desc: "Data encrypted at rest and in transit across all shards." },
+                  { icon: ShieldAlert, title: "Multi-Tenant Isolation", desc: "Strict tenant-ID query enforcement at database level." },
+                  { icon: CheckCircle2, title: "SOC2 Type II Ready", desc: "Continuous security monitoring & penetration audit controls." },
+                  { icon: Activity, title: "Zero Monetization", desc: "Your borrower data remains exclusively yours under contract." }
+                ].map((item, idx) => (
+                  <div key={idx} className="flex gap-3.5 items-start">
+                    <div className="w-10 h-10 rounded-xl bg-forest-text text-moss-accent flex items-center justify-center flex-shrink-0 font-bold mt-0.5">
+                      <item.icon size={18} />
+                    </div>
+                    <div>
+                      <h4 className="text-sm font-bold text-forest-text">{item.title}</h4>
+                      <p className="text-xs text-olive-detail mt-1 leading-relaxed">{item.desc}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, x: 30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, margin: "-100px" }}
+              className="bg-forest-text rounded-[40px] p-10 lg:p-14 text-sage-bg relative overflow-hidden shadow-2xl space-y-8"
+            >
+              <div className="relative z-10 space-y-6">
+                <div className="flex items-center justify-between border-b border-sage-bg/15 pb-6">
+                  <div>
+                    <span className="text-xs font-mono text-moss-accent font-bold uppercase tracking-widest block">System SLA Snapshot</span>
+                    <h3 className="text-3xl font-extrabold mt-1">98.4% Decision Accuracy</h3>
+                  </div>
+                  <div className="text-right font-mono">
+                    <span className="text-xs text-sage-bg/60 block">UPTIME</span>
+                    <span className="text-lg font-bold text-moss-accent">99.99%</span>
+                  </div>
+                </div>
+
+                <div className="space-y-4">
+                  <div>
+                    <div className="flex justify-between text-xs font-mono mb-2 text-sage-bg/80">
+                      <span>MODEL_CONFIDENCE_INDEX</span>
+                      <span className="text-moss-accent">OPTIMAL</span>
+                    </div>
+                    <div className="h-2.5 w-full bg-sage-bg/10 rounded-full overflow-hidden">
+                      <div className="h-full bg-moss-accent w-[98.4%]" />
+                    </div>
+                  </div>
+
+                  <div>
+                    <div className="flex justify-between text-xs font-mono mb-2 text-sage-bg/80">
+                      <span>TENANT_PARTITION_ISOLATION</span>
+                      <span className="text-moss-accent">100% SECURE</span>
+                    </div>
+                    <div className="h-2.5 w-full bg-sage-bg/10 rounded-full overflow-hidden">
+                      <div className="h-full bg-moss-accent w-full" />
+                    </div>
+                  </div>
+                </div>
+
+                <div className="pt-6 border-t border-sage-bg/15 flex flex-wrap items-center justify-between gap-4 text-xs font-mono text-sage-bg/60">
+                  <span>CRYPTOGRAPHIC_AUDIT_LINEAGE</span>
+                  <span className="px-3 py-1 rounded bg-moss-accent/20 text-moss-accent font-bold">RBI LENDING COMPLIANT</span>
+                </div>
+              </div>
+              <div className="absolute -bottom-16 -right-16 w-64 h-64 bg-moss-accent/20 rounded-full blur-3xl pointer-events-none" />
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* CHAPTER 06: REQUEST YOUR ENTERPRISE PARTITION */}
+      <section id="chapter-06" className="py-32 px-6 lg:px-12 max-w-7xl mx-auto">
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-100px" }}
+          className="bg-white/80 border border-forest-text/10 rounded-[48px] p-8 lg:p-16 shadow-2xl"
+        >
+          <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-moss-accent/15 text-moss-accent text-xs font-mono font-bold tracking-widest uppercase">
+              <Sparkles size={14} />
+              <span>Chapter 06 // The Next Era of Credit</span>
             </div>
-            <div className="w-full max-w-md">
+            <h2 className="text-4xl lg:text-6xl font-extrabold tracking-tight text-forest-text">
+              Ready to Transform Your Institutional Underwriting?
+            </h2>
+            <p className="text-olive-detail text-lg lg:text-xl leading-relaxed">
+              Join top financial institutions using IntelliCredit to drive faster, safer, and more profitable commercial lending.
+            </p>
+          </div>
+
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            <div className="space-y-6 text-left">
+              <h3 className="text-2xl lg:text-3xl font-extrabold text-forest-text tracking-tight">Need a Dedicated Tenant Partition?</h3>
+              <p className="text-olive-detail leading-relaxed">
+                Request an isolated multi-tenant service environment tailored to your institution. Our quantitative engineering team will provision dedicated database shards and configure our 10 AI risk engines to match your exact credit policy thresholds.
+              </p>
+              
+              <div className="space-y-3 pt-2">
+                <div className="flex items-center gap-3 text-sm font-bold text-forest-text">
+                  <CheckCircle size={18} className="text-moss-accent" />
+                  <span>Custom risk parameter weighting & SHAP thresholds</span>
+                </div>
+                <div className="flex items-center gap-3 text-sm font-bold text-forest-text">
+                  <CheckCircle size={18} className="text-moss-accent" />
+                  <span>Direct Account Aggregator & Core Banking API integration</span>
+                </div>
+                <div className="flex items-center gap-3 text-sm font-bold text-forest-text">
+                  <CheckCircle size={18} className="text-moss-accent" />
+                  <span>Dedicated quantitative modeling and onboarding support</span>
+                </div>
+              </div>
+
+              <div className="pt-4">
+                <button
+                  onClick={onStart}
+                  className="bg-forest-text text-sage-bg px-8 py-4 rounded-2xl text-base font-bold shadow-xl hover:bg-forest-text/90 transition-all flex items-center gap-3 group"
+                >
+                  <span>Access Platform Instantly</span>
+                  <ArrowRight size={18} className="text-moss-accent group-hover:translate-x-1 transition-transform" />
+                </button>
+              </div>
+            </div>
+
+            <div className="w-full">
               <DemoForm />
             </div>
           </div>
