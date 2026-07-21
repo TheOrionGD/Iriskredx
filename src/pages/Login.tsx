@@ -10,6 +10,7 @@ import {
   ConfirmationResult
 } from 'firebase/auth';
 import { auth, googleProvider } from '../lib/firebase';
+import { fetchReferenceData } from '../lib/axion';
 import { useAlert } from '../contexts/AlertContext';
 import { useNavigate } from 'react-router-dom';
 import {
@@ -41,6 +42,7 @@ export const Login: React.FC = () => {
   const [createNewTenant, setCreateNewTenant] = useState(false);
   const [newTenantName, setNewTenantName] = useState('');
   const [selectedRole, setSelectedRole] = useState<'credit_officer' | 'underwriter' | 'super_admin'>('credit_officer');
+  const [roleOptions, setRoleOptions] = useState<{id: string, label: string}[]>([]);
 
   // Phone form states
   const [phoneNumber, setPhoneNumber] = useState('');
@@ -53,7 +55,7 @@ export const Login: React.FC = () => {
 
   // Load registered tenants dropdown
   useEffect(() => {
-    const loadTenants = async () => {
+    const loadData = async () => {
       try {
         const res = await fetch('/api/tenants');
         const resJson = await res.json();
@@ -63,12 +65,16 @@ export const Login: React.FC = () => {
             setSelectedTenantId(resJson.data[0].id);
           }
         }
+        const rolesRes = await fetchReferenceData('roles');
+        if (rolesRes.success && rolesRes.data) {
+          setRoleOptions(rolesRes.data);
+        }
       } catch (err) {
-        console.error('Failed to load tenants list:', err);
+        console.error('Failed to load data:', err);
       }
     };
     if (isRegister) {
-      loadTenants();
+      loadData();
     }
   }, [isRegister]);
 
@@ -309,9 +315,16 @@ export const Login: React.FC = () => {
                         onChange={(e) => setSelectedRole(e.target.value as any)}
                         className="w-full bg-white/50 border border-forest-text/10 rounded-xl px-4 py-3 focus:ring-2 focus:ring-moss-accent/20 outline-none font-medium"
                       >
-                        <option value="credit_officer">Credit Officer (Read-only analytics)</option>
-                        <option value="underwriter">Underwriter (Approve / Reject loans)</option>
-                        <option value="super_admin">Platform Super Admin (Service Provider)</option>
+                        {roleOptions.map(r => (
+                          <option key={r.id} value={r.id}>{r.label}</option>
+                        ))}
+                        {roleOptions.length === 0 && (
+                          <>
+                            <option value="credit_officer">Credit Officer (Read-only analytics)</option>
+                            <option value="underwriter">Underwriter (Approve / Reject loans)</option>
+                            <option value="super_admin">Platform Super Admin (Service Provider)</option>
+                          </>
+                        )}
                       </select>
                     </div>
 

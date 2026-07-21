@@ -77,6 +77,22 @@ export const fetchFeatureStatus = async (): Promise<ApiResponse<FeatureStatus>> 
 };
 
 /**
+ * GET /api/reference-data/:type
+ * Fetch reference data list (e.g. industries, roles)
+ */
+export const fetchReferenceData = async (type: string): Promise<ApiResponse<any>> => {
+    if (SIMULATE_OFFLINE) {
+        return { success: false, error: 'Backend unreachable.' };
+    }
+    try {
+        const response = await fetch(`/api/reference-data/${type}`);
+        return await response.json();
+    } catch (err: any) {
+        return { success: false, error: err.message };
+    }
+};
+
+/**
  * GET /api/demo-config
  * Feature flag specific to the Schedule Demo feature.
  */

@@ -12,7 +12,7 @@ import {
   Zap
 } from 'lucide-react';
 import { AnalysisStage, cn } from '../types';
-import { createApplication, startApplicationAnalysis } from '../lib/axion';
+import { createApplication, startApplicationAnalysis, fetchReferenceData } from '../lib/axion';
 
 const stages: AnalysisStage[] = [
   { id: 'ingest', label: 'Data Ingestion', status: 'completed', description: 'Collecting documents from secure storage.' },
@@ -39,6 +39,26 @@ export const Intake: React.FC<IntakeProps> = ({ onComplete }) => {
   const [location, setLocation] = useState('');
   const [amount, setAmount] = useState('1000000');
   const [formError, setFormError] = useState('');
+  
+  // Dynamic Industries
+  const [industryOptions, setIndustryOptions] = useState<string[]>([]);
+
+  useEffect(() => {
+    const loadIndustries = async () => {
+      try {
+        const res = await fetchReferenceData('industries');
+        if (res.success && res.data) {
+          setIndustryOptions(res.data);
+          if (res.data.length > 0) {
+            setIndustry(res.data[0]);
+          }
+        }
+      } catch (err) {
+        console.error('Failed to load industries', err);
+      }
+    };
+    loadIndustries();
+  }, []);
 
   const handleUploadClick = () => {
     fileInputRef.current?.click();
@@ -182,13 +202,10 @@ export const Intake: React.FC<IntakeProps> = ({ onComplete }) => {
                   onChange={(e) => setIndustry(e.target.value)}
                   className="bg-white/40 border border-forest-text/10 rounded-xl px-4 py-3 focus:ring-2 focus:ring-moss-accent/20 outline-none text-forest-text"
                 >
-                  <option value="Industrial Goods">Industrial Goods</option>
-                  <option value="Software">Software</option>
-                  <option value="Renewables">Renewables</option>
-                  <option value="Retail">Retail</option>
-                  <option value="Healthcare">Healthcare</option>
-                  <option value="Agriculture">Agriculture</option>
-                  <option value="Infrastructure">Infrastructure</option>
+                  {industryOptions.map(opt => (
+                    <option key={opt} value={opt}>{opt}</option>
+                  ))}
+                  {industryOptions.length === 0 && <option value="Industrial Goods">Industrial Goods</option>}
                 </select>
               </div>
 

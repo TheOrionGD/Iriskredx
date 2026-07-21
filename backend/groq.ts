@@ -1,6 +1,6 @@
 import dotenv from 'dotenv';
 
-dotenv.config();
+dotenv.config({ path: '../.env' });
 
 const GROQ_API_KEY = process.env.GROQ_API_KEY || '';
 const GROQ_MODEL = process.env.GROQ_MODEL || 'llama-3.3-70b-versatile';
@@ -131,7 +131,7 @@ Provide realistic, industry-specific data. If the company is tech, software, ret
       throw new Error(`Groq API returned HTTP error: ${response.status} ${response.statusText} - ${errorText}`);
     }
 
-    const json = await response.json();
+    const json: any = await response.json();
     const content = json.choices[0]?.message?.content;
     if (!content) {
       throw new Error('Groq returned empty completions response.');

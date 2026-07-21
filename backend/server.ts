@@ -1,10 +1,10 @@
 import express from 'express';
 import cors from 'cors';
 import dotenv from 'dotenv';
-import { connectToDatabase, getCollection } from './database';
-import { generateAnalysisReport } from './groq';
+import { connectToDatabase, getCollection } from './database.js';
+import { generateAnalysisReport } from './groq.js';
 
-dotenv.config();
+dotenv.config({ path: '../.env' });
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -24,8 +24,13 @@ function getTenantQuery(req: any, baseQuery: any = {}) {
   if (userRole === 'super_admin') {
     return baseQuery;
   }
-  return { ...baseQuery, tenantId: tenantId || 'tenant-acme-fincorp' };
+  return { ...baseQuery, tenantId: tenantId || 'unassigned' };
 }
+
+// GET /
+app.get('/', (req, res) => {
+  res.send('IntelliCredit Risk Engine API is running.');
+});
 
 // GET /api/applications
 app.get('/api/applications', async (req, res) => {
@@ -65,7 +70,7 @@ app.post('/api/applications', async (req, res) => {
       return res.status(400).json({ success: false, error: 'Missing required application fields.' });
     }
 
-    const tenantId = req.headers['x-tenant-id'] || 'tenant-acme-fincorp';
+    const tenantId = req.headers['x-tenant-id'] || 'unassigned';
     const userUid = req.headers['x-user-uid'] || 'system';
 
     const usersCol = getCollection('users');
@@ -312,25 +317,51 @@ app.post('/api/notifications/:id/read', async (req, res) => {
 });
 
 // GET /api/feature-status
-app.get('/api/feature-status', (req, res) => {
-  res.json({
-    success: true,
-    data: {
-      'schedule-demo': true,
-      'user-feedback': true,
-      'advanced-analytics': true
-    }
-  });
+app.get('/api/feature-status', async (req, res) => {
+  try {
+    const col = getCollection('reference_data');
+    const doc = await col.findOne({ id: 'features' });
+    res.json({ success: true, data: doc?.data || {} });
+  } catch(e: any) {
+    res.status(500).json({ success: false, error: e.message });
+  }
 });
 
 // GET /api/demo-config
-app.get('/api/demo-config', (req, res) => {
-  res.json({ success: true, data: { enabled: true } });
+app.get('/api/demo-config', async (req, res) => {
+  try {
+    const col = getCollection('reference_data');
+    const doc = await col.findOne({ id: 'demo_config' });
+    res.json({ success: true, data: doc?.data || { enabled: true } });
+  } catch(e: any) {
+    res.status(500).json({ success: false, error: e.message });
+  }
 });
 
 // GET /api/demo-status
-app.get('/api/demo-status', (req, res) => {
-  res.json({ success: true, data: ['10:00 AM', '1:00 PM', '3:30 PM'] });
+app.get('/api/demo-status', async (req, res) => {
+  try {
+    const col = getCollection('reference_data');
+    const doc = await col.findOne({ id: 'demo_status' });
+    res.json({ success: true, data: doc?.data || [] });
+  } catch(e: any) {
+    res.status(500).json({ success: false, error: e.message });
+  }
+});
+
+// GET /api/reference-data/:type
+app.get('/api/reference-data/:type', async (req, res) => {
+  try {
+    const { type } = req.params;
+    const col = getCollection('reference_data');
+    const doc = await col.findOne({ id: type });
+    if (!doc) {
+      return res.status(404).json({ success: false, error: 'Reference data not found' });
+    }
+    res.json({ success: true, data: doc.data });
+  } catch(e: any) {
+    res.status(500).json({ success: false, error: e.message });
+  }
 });
 
 // POST /api/schedule-demo
@@ -353,8 +384,13 @@ app.post('/api/users/sync', async (req, res) => {
     const collection = getCollection('users');
     const existingUser = await collection.findOne({ uid });
 
+    // Reject users who are not in the DB and haven't explicitly filled the registration form
+    if (!existingUser && !role && !tenantId && !tenantName) {
+      return res.status(403).json({ success: false, error: 'User not registered. Please sign up or contact your administrator.' });
+    }
+
     let finalRole = existingUser?.role || role || 'credit_officer';
-    let finalTenantId = existingUser?.tenantId || tenantId || 'tenant-acme-fincorp';
+    let finalTenantId = existingUser?.tenantId || tenantId || 'unassigned';
 
     // Auto-onboard new tenant
     if (tenantName && !existingUser) {
@@ -405,7 +441,7 @@ app.get('/api/tenants', async (req, res) => {
       tenants = [
         { id: 'tenant-acme-fincorp', name: 'Acme FinCorp', createdAt: new Date().toISOString() },
         { id: 'tenant-vanguard-capital', name: 'Vanguard Capital', createdAt: new Date().toISOString() }
-      ];
+      ] as any[];
       await collection.insertMany(tenants);
     }
     res.json({ success: true, data: tenants });
@@ -439,11 +475,31 @@ app.post('/api/tenants', async (req, res) => {
   }
 });
 
+async function bootstrapReferenceData() {
+  const collection = getCollection('reference_data');
+  const count = await collection.countDocuments();
+  if (count === 0) {
+    console.log('Bootstrapping reference data...');
+    await collection.insertMany([
+      { id: 'industries', data: ["Industrial Goods", "Software", "Renewables", "Retail", "Healthcare", "Agriculture", "Infrastructure"] },
+      { id: 'roles', data: [
+        { id: "credit_officer", label: "Credit Officer (Read-only analytics)" }, 
+        { id: "underwriter", label: "Underwriter (Approve / Reject loans)" }, 
+        { id: "super_admin", label: "Platform Super Admin (Service Provider)" }
+      ]},
+      { id: 'features', data: { 'schedule-demo': true, 'user-feedback': true, 'advanced-analytics': true } },
+      { id: 'demo_config', data: { enabled: true } },
+      { id: 'demo_status', data: ['10:00 AM', '1:00 PM', '3:30 PM'] }
+    ]);
+  }
+}
+
 // Connect DB and listen
-connectToDatabase().then(() => {
+connectToDatabase().then(async () => {
+  await bootstrapReferenceData();
   app.listen(PORT, () => {
     console.log(`Express server running on http://localhost:${PORT}`);
   });
-}).catch(err => {
+}).catch((err: any) => {
   console.error('Failed to bootstrap Express server with MongoDB:', err);
 });

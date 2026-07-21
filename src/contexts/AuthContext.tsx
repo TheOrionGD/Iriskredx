@@ -53,7 +53,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   useEffect(() => {
     if (userProfile) {
-      sessionStorage.setItem('tenantId', userProfile.tenantId || 'tenant-acme-fincorp');
+      sessionStorage.setItem('tenantId', userProfile.tenantId || '');
       sessionStorage.setItem('role', userProfile.role || 'credit_officer');
       sessionStorage.setItem('uid', userProfile.uid || '');
     } else {
@@ -97,6 +97,12 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
           const resJson = await res.json();
           if (resJson.success && resJson.data) {
             setUserProfile(resJson.data);
+          } else {
+            console.warn('Backend rejected user sync:', resJson.error);
+            alert(resJson.error || 'Access denied. You are not registered.');
+            await fbSignOut(auth);
+            setUser(null);
+            setUserProfile(null);
           }
         } catch (err) {
           console.error('Failed to sync user state with MongoDB:', err);
