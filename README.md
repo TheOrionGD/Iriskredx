@@ -1025,3 +1025,463 @@ furnished to do so, subject to the following conditions:
 The above copyright notice and this permission notice shall be included in all
 copies or substantial portions of the Software.
 ```
+
+---
+
+# IntelliCredit Risk Engine — Tenant & User Provisioning Specification
+
+This document details the configuration specification for establishing the multi-tenant architecture on **IntelliCredit Risk Engine** developed by team **Swiztek**. 
+
+It outlines the predefined identities, user accounts, database schemas, and Firebase configurations required to model the system provider context (**Swiztek**) and the client tenant context (**SSR Industries**).
+
+---
+
+## 1. Architectural Entities
+
+### A. The System Provider: Swiztek
+* **Context:** Overall product developer, vendor, and platform administrator.
+* **Database Tenant ID:** `tenant-swiztek` (Reserved for platform orchestration)
+* **Predefined Roles:** `super_admin`
+
+### B. The Client Tenant: SSR Industries
+* **Context:** The financial institution requesting credit intelligence services for their commercial lending operations.
+* **Database Tenant ID:** `tenant-ssr-industries`
+* **Predefined Roles:** `tenant_admin`, `underwriter`, `credit_officer`
+
+---
+
+## 2. User Roles & Capabilities
+
+| System Role | Scope | Home Dashboard | Operations |
+|---|---|---|---|
+| `super_admin` | Platform-wide | `/dashboard/super-admin` | Provision new client bank partitions, manage fleet state, monitor global SLA metrics. |
+| `tenant_admin` | Single Tenant (`tenant-ssr-industries`) | `/dashboard/tenant-admin` | Configure tenant settings, manage user roster, inspect data connectors, view portfolio KPIs. |
+| `underwriter` | Single Tenant (`tenant-ssr-industries`) | `/dashboard/underwriter` | View decision queue, review explainable AI (SHAP) attributions, submit final credit decisions. |
+| `credit_officer` | Single Tenant (`tenant-ssr-industries`) | `/dashboard/loan-portfolio` | Initiate document uploads, trigger AI analysis pipeline, review portfolio applications. |
+
+---
+
+## 3. Database Seeding Specifications (MongoDB)
+
+To initialize the MongoDB database, populate the `tenants` and `users` collections with the following JSON documents.
+
+### A. `tenants` Collection Seeding
+
+```json
+[
+  {
+    "id": "tenant-swiztek",
+    "name": "Swiztek",
+    "contactEmail": "ops@swiztek.com",
+    "volume": "Platform Operator",
+    "policy": "Global Risk Policy Orchestration",
+    "status": "active",
+    "createdAt": { "$date": "2026-07-12T00:00:00Z" }
+  },
+  {
+    "id": "tenant-ssr-industries",
+    "name": "SSR Industries",
+    "contactEmail": "admin@ssrindustries.com",
+    "volume": "100 - 500 applications/month",
+    "policy": "Commercial & SME Lending",
+    "status": "active",
+    "createdAt": { "$date": "2026-07-12T00:00:00Z" }
+  }
+]
+```
+
+### B. `users` Collection Seeding
+
+```json
+[
+  {
+    "uid": "usr_super_admin_swiztek_01",
+    "email": "admin@swiztek.com",
+    "password": "SwiztekPass2026",
+    "displayName": "Grish",
+    "role": "super_admin",
+    "tenantId": "tenant-swiztek",
+    "createdAt": { "$date": "2026-07-12T00:00:00Z" }
+  },
+  {
+    "uid": "usr_tenant_admin_ssr_01",
+    "email": "manager@ssrindustries.com",
+    "password": "SSRAdminPass2026",
+    "displayName": "Godfrey",
+    "role": "tenant_admin",
+    "tenantId": "tenant-ssr-industries",
+    "createdAt": { "$date": "2026-07-12T00:00:00Z" }
+  },
+  {
+    "uid": "usr_underwriter_ssr_01",
+    "email": "underwriter@ssrindustries.com",
+    "password": "SSRUwPass2026",
+    "displayName": "Girijesh",
+    "role": "underwriter",
+    "tenantId": "tenant-ssr-industries",
+    "createdAt": { "$date": "2026-07-12T00:00:00Z" }
+  },
+  {
+    "uid": "usr_credit_officer_ssr_01",
+    "email": "officer@ssrindustries.com",
+    "password": "SSRCoPass2026",
+    "displayName": "TheOrionGD",
+    "role": "credit_officer",
+    "tenantId": "tenant-ssr-industries",
+    "createdAt": { "$date": "2026-07-12T00:00:00Z" }
+  }
+]
+```
+
+---
+
+## 4. Firebase Authentication Setup
+
+To configure these credentials in your Firebase Auth instance:
+
+### A. Manual Console Provisioning
+1. Navigate to the **Firebase Console** -> **Build** -> **Authentication** -> **Users**.
+2. Click **Add User** and register the following default testing credentials:
+
+| Email | Password | Display Name (Setup after registration) | Target Role Mapping |
+|---|---|---|---|
+| `admin@swiztek.com` | `SwiztekPass2026` | Grish | Super Admin |
+| `manager@ssrindustries.com` | `SSRAdminPass2026` | Godfrey | Tenant Admin |
+| `underwriter@ssrindustries.com` | `SSRUwPass2026` | Girijesh | Underwriter |
+| `officer@ssrindustries.com` | `SSRCoPass2026` | TheOrionGD | Credit Officer |
+
+### B. Automated Profile Synchronization Flow
+When a user signs in through the `/login` portal, the frontend parses their authentication token and dispatches their credentials to the backend:
+
+```http
+POST /api/users/sync
+Content-Type: application/json
+
+{
+  "uid": "firebase_auth_uid",
+  "email": "user@ssrindustries.com",
+  "displayName": "Godfrey",
+  "role": "tenant_admin",
+  "tenantId": "tenant-ssr-industries"
+}
+```
+This sync flow updates the MongoDB `users` collection dynamically, maintaining MongoDB as the single source of truth for custom application permissions.
+
+---
+
+## 5. Security & Session Headers
+
+All dashboard views pass HTTP headers on API transactions to guarantee tenant-level partition security:
+
+```http
+x-tenant-id: tenant-ssr-industries
+x-user-role: underwriter
+x-user-uid: usr_underwriter_ssr_01
+```
+
+MongoDB queries are automatically filtered using the request context:
+```javascript
+db.applications.find({ "tenantId": "tenant-ssr-industries" })
+```
+This partition logic ensures client data isolation across the entire platform.
+
+
+----
+
+
+To deploy the **IntelliCredit Risk Engine** backend on **Render**, you should set it up as a **Web Service**. Here are the exact configurations and settings to apply in the Render dashboard:
+
+### 1. Create a New Web Service
+1. Log in to [Render](https://dashboard.render.com/).
+2. Click **New +** and select **Web Service**.
+3. Connect your GitHub repository (`TheOrionGD/IntelliCredit-RiskEngine`).
+
+### 2. Configure Service Settings
+Under the settings form, configure the following values:
+
+| Field | Configuration Value |
+| :--- | :--- |
+| **Name** | `intellicredit-backend` |
+| **Language / Runtime** | `Node` |
+| **Branch** | `main` |
+| **Region** | Select a region close to your MongoDB database (e.g., `Singapore` or `Oregon`) |
+| **Build Command** | `npm install` |
+| **Start Command** | `npx tsx server.ts` |
+
+> [!NOTE]
+> Since the project uses the `tsx` package to execute TypeScript directly without compiling to JS, the start command `npx tsx server.ts` is the most direct and stable choice for Node environments on Render.
+
+---
+
+### 3. Add Environment Variables
+Scroll down to the **Environment Variables** section and add the following keys from your `.env` configuration:
+
+1. **`MONGODB_URI`**: (Required) Your MongoDB connection string.
+2. **`GROQ_API_KEY`**: (Required) Your Groq key for LLM-based parsing and analysis.
+3. **`GEMINI_API_KEY`**: (Required) Your Google Gemini API key.
+4. **`VITE_FIREBASE_API_KEY`**: (Required) Firebase configuration key used by the sync API.
+5. **`PORT`**: Render binds to the port automatically, but you can explicitly specify `3466` to match local API configs.
+
+---
+
+# Tenant & User Onboarding Flow Architecture
+
+This document describes the step-by-step architectural workflow for onboarding new tenants and users within the **IntelliCredit Risk Engine** developed by **Swiztek**. 
+
+Specifically, it details the two-stage onboarding synchronization sequence:
+1. **Firebase Account Creation** (generating the primary authentication node).
+2. **Database Profile Binding** (syncing the Firebase UID with the MongoDB `users` collection to store custom application metadata, tenant mapping, and role permissions).
+
+---
+
+## 1. Architectural Overview
+
+To guarantee security, structural isolation, and clean authentication boundaries, we decouple credentials from profile data:
+
+* **Firebase Auth** acts as the secure identity provider (retains email, phone, credentials, and password hash).
+* **MongoDB** acts as the authorization engine (maps user UIDs to roles like `underwriter`, links them to specific tenants like `tenant-ssr-industries`, and tracks profile metadata).
+
+```
+ ┌───────────────────────────┐         ┌───────────────────────────┐
+ │  Firebase Auth Provider   │         │    MongoDB Data Store     │
+ ├───────────────────────────┤         ├───────────────────────────┤
+ │ - Email/Password Record   │  Sync   │ - Tenant Mapping ID       │
+ │ - Auth Provider Token     ├────────►│ - Custom RBAC Role        │
+ │ - Cryptographic UID       │  (UID)  │ - Display Name Profile    │
+ └───────────────────────────┘         └───────────────────────────┘
+```
+
+---
+
+## 2. Step-by-Step Onboarding Sequence
+
+Below is the execution pathway for onboarding a user, representing both **Manual / Self-Service Console Setup** and **Programmatic API Seeding**.
+
+```
+[ User Register Form / Seeder ]
+               │
+               ▼
+┌──────────────────────────────┐
+│  1. Create Firebase Account  │ ──► REST / Client SDK: signUp
+└──────────────┬───────────────┘
+               │
+               ├─► Success: Returns cryptographic Firebase UID (e.g., 'iYgZyrRl...')
+               ▼
+┌──────────────────────────────┐
+│   2. Sign UID with MongoDB   │ ──► POST: /api/users/sync
+└──────────────┬───────────────┘
+               │
+               ├─► Inserts user profile matching UID to Tenant (tenant-ssr-industries)
+               ▼
+      [ Active User Session ]
+```
+
+### Walkthrough of Stages:
+
+### Stage A: Firebase Identity Creation
+1. The client or administrative seeding tool submits the candidate credentials (`email`, `password`) to Firebase.
+2. Firebase registers the user, generates a unique, cryptographically signed user ID (`uid`), and returns it to the client.
+
+### Stage B: MongoDB Profile Synchronization
+1. The client gathers the Firebase `uid` and marries it with system-level properties:
+   * `tenantId` (e.g., `tenant-ssr-industries`)
+   * `role` (e.g., `tenant_admin` | `underwriter` | `credit_officer`)
+   * `displayName` (e.g., `Godfrey`)
+2. A POST dispatch is sent to the backend endpoint `/api/users/sync` (defined in [server.ts](file:///o:/PROJECTS/IntelliCredit-RiskEngine/server.ts#L346-L397)).
+3. The Express backend updates/inserts the profile record in the MongoDB `users` collection, storing the Firebase `uid` as the primary lookup reference.
+
+---
+
+## 3. Implementation Details
+
+### A. Programmatic REST Seeding Endpoint
+For automated setups (like the client onboarding script), we hit the Firebase Identity Toolkit REST APIs. This bypasses the need for thick browser SDK wrappers during CLI administration.
+
+**Request Structure (Firebase Sign-Up API):**
+```http
+POST https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=VITE_FIREBASE_API_KEY
+Content-Type: application/json
+
+{
+  "email": "manager@ssrindustries.com",
+  "password": "SSRAdminPass2026",
+  "returnSecureToken": true
+}
+```
+
+**Response Format:**
+```json
+{
+  "localId": "iYgZyrRlkMRDhY2c0jiOXQIvAgE3",
+  "email": "manager@ssrindustries.com",
+  "idToken": "eyJhbGciOi...",
+  "refreshToken": "AMf-vJy...",
+  "expiresIn": "3600"
+}
+```
+
+### B. MongoDB Profile Binding
+Once the UID (`localId`) is retrieved, the sync engine binds it directly with tenant records in MongoDB:
+
+```typescript
+const dbUser = {
+  uid: "iYgZyrRlkMRDhY2c0jiOXQIvAgE3",
+  email: "manager@ssrindustries.com",
+  displayName: "Godfrey",
+  role: "tenant_admin",
+  tenantId: "tenant-ssr-industries",
+  createdAt: new Date("2026-07-12T00:00:00Z"),
+  lastLogin: new Date().toISOString()
+};
+
+// Bind record in MongoDB
+await usersCollection.updateOne(
+  { email: dbUser.email },
+  { $set: dbUser },
+  { upsert: true }
+);
+```
+
+---
+
+## 4. Verification and Security Enforcement
+
+When the onboarded user logs in:
+1. They authenticate with Firebase and get a Session Token.
+2. The client intercepts subsequent API calls, injecting security headers in [AuthContext.tsx](file:///o:/PROJECTS/IntelliCredit-RiskEngine/src/contexts/AuthContext.tsx#L30-L52):
+   * `x-tenant-id`: `tenant-ssr-industries`
+   * `x-user-role`: `tenant_admin`
+   * `x-user-uid`: `iYgZyrRlkMRDhY2c0jiOXQIvAgE3`
+3. The Express middleware decorates the database queries, guaranteeing database query containment:
+   ```typescript
+   function getTenantQuery(req: any, baseQuery: any = {}) {
+     const tenantId = req.headers['x-tenant-id'];
+     const userRole = req.headers['x-user-role'];
+     
+     if (userRole === 'super_admin') return baseQuery;
+     return { ...baseQuery, tenantId: tenantId };
+   }
+   ```
+
+---
+
+# Firebase Auth & MongoDB Integration Architecture
+
+This document explains the synchronization flow between **Firebase Authentication** and **MongoDB** inside the **IntelliCredit Risk Engine** developed by **Swiztek**.
+
+---
+
+## 1. Architectural Roles
+
+Our system decouples authentication credentials from organizational profile metadata:
+
+```
+┌──────────────────────────────────────┐        ┌──────────────────────────────────────┐
+│        FIREBASE AUTHENTICATION       │        │          MONGODB DATA STORE          │
+├──────────────────────────────────────┤        ├──────────────────────────────────────┤
+│  - Hashed Passwords & Sign-In Rails  │        │  - Custom Tenant Identifiers         │
+│  - Google OAuth Handshakes           │  Sync  │  - assigned System Roles             │
+│  - Phone OTP SMS verification        ├───────►│  - User Metadata & Profiles          │
+│  - Session Token Signing & Refresh   │  (UID) │  - Credit Applications & Portfolios  │
+│  - JWT Verification Gateway          │        │  - Immutable Audit Logs              │
+└──────────────────────────────────────┘        └──────────────────────────────────────┘
+```
+
+---
+
+## 2. Dynamic Registration Flow
+
+When a new user registers on the portal, the synchronization is handled asynchronously via a client-side listener and a backend synchronization gateway:
+
+```
+[ User Register Form ]
+         │
+         ├── 1. Store Pending Role & Tenant ID in memory (window._pendingRole / window._pendingTenantId)
+         ▼
+[ Firebase Client SDK ]
+         │
+         ├── 2. Create User Account (createUserWithEmailAndPassword)
+         ▼
+[ onAuthStateChanged Listener ] (AuthContext.tsx)
+         │
+         ├── 3. Firebase Auth succeeds and returns user credential profile
+         ▼
+[ POST /api/users/sync ] (Express API endpoint)
+         │
+         ├── 4. Extracts Firebase UID, Email, and memory-stored Role/Tenant parameters
+         ▼
+[ MongoDB users Collection ]
+         └── 5. Saves user metadata linked to the unique Firebase UID (Single Source of Truth)
+```
+
+### Flow Walkthrough:
+1. **Capture Metadata:** The registration form saves the selected role (e.g., `tenant_admin` or `underwriter`) and target organization (e.g., `tenant-ssr-industries`) into memory parameters `window._pendingRole` and `window._pendingTenantId`.
+2. **Firebase Creation:** The client calls Firebase Client SDK `createUserWithEmailAndPassword` to register the credentials.
+3. **State Observer:** Firebase triggers the observer hook `onAuthStateChanged(auth, callback)`.
+4. **Sync Dispatch:** If a user is logged in, the callback intercepts the session, gathers properties (`uid`, `email`, `displayName`, `phoneNumber`), appends the memory-stored metadata, and dispatches them to `/api/users/sync`.
+5. **MongoDB Ingestion:** The Express server checks if the UID exists in MongoDB. If not, it saves the new document in the `users` collection.
+
+---
+
+## 3. Session & Cross-Device Sign-In Flow
+
+When an existing user signs in from a new device or opens a new browser window, the synchronization handles the session creation without duplications:
+
+```
+[ New Device / New Session Login ]
+         │
+         ▼
+[ Firebase Client SDK ]
+         │
+         ├── 1. Authenticate credentials (via Email/Password, Google, or OTP)
+         ▼
+[ onAuthStateChanged Listener ]
+         │
+         ├── 2. Extracts authenticated user's Firebase UID
+         ▼
+[ POST /api/users/sync ]
+         │
+         ├── 3. Checks MongoDB: users.findOne({ uid: FirebaseUID })
+         │      - Profile is retrieved from database (role, tenantId matching SSR Industries)
+         │      - Server updates only "lastLogin" timestamp
+         ▼
+[ Client Session Storage ]
+         └── 4. Injects headers x-tenant-id and x-user-role into session memory
+```
+
+### How Cross-Device Session Sync Works:
+1. **Credentials Validation:** The user enters credentials on the new device. Firebase verifies the account and issues a temporary JWT session token.
+2. **Authentication State Activation:** The client-side observer `onAuthStateChanged` catches the state update, extracting the user's `uid`.
+3. **Database Check:** The client dispatches the profile details to `/api/users/sync`. The backend queries the MongoDB collection:
+   ```typescript
+   const existingUser = await collection.findOne({ uid: firebaseUid });
+   ```
+4. **Update Session Context:**
+   - Because the profile exists in MongoDB, the server skips creating a new profile.
+   - It updates only the `lastLogin` timestamp.
+   - The API returns the profile details containing the role and `tenantId` registered on the previous device.
+5. **Enforce Isolation:** The client receives the data, updates `sessionStorage` (setting `tenantId`, `role`, and `uid`), and directs the user to their customized workspace layout.
+
+---
+
+## 4. Secure Session Terminations (Logout)
+
+When the user logs out, session state is cleared to ensure zero-trust access:
+
+```
+[ User Clicks Sign Out ]
+         │
+         ▼
+[ Firebase Client SDK ]
+         │
+         ├── 1. Terminate Firebase session (signOut(auth))
+         ▼
+[ onAuthStateChanged Observer ]
+         │
+         ├── 2. Callback receives null user state
+         ▼
+[ Client-Side Session Flush ]
+         └── 3. Clears context state and removes sessionStorage keys (tenantId, role, uid)
+```
+
+Any subsequent API requests to the Express server will be missing authorization headers, causing backend middlewares to reject requests.
