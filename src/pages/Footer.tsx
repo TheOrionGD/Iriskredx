@@ -40,16 +40,16 @@ const footerData = [
         heading: "Company",
         items: [
             {
-                title: "About IntelliCredit",
-                link: "/platform-overview#about-intellicredit",
+                title: "About Iriskredx",
+                link: "/platform-overview#about-iriskredx",
                 content:
-                    "Learn how IntelliCredit is transforming corporate credit analysis."
+                    "Learn how Iriskredx is transforming corporate credit analysis."
             },
             {
                 title: "AI Research",
                 link: "/platform-overview#ai-research",
                 content:
-                    "Explore the machine learning systems behind IntelliCredit."
+                    "Explore the machine learning systems behind Iriskredx."
             },
             {
                 title: "Technology & Innovation",
@@ -67,7 +67,7 @@ const footerData = [
                 title: "Contact",
                 link: "/platform-overview#contact",
                 content:
-                    "Reach the IntelliCredit team for demos or partnerships."
+                    "Reach the Iriskredx team for demos or partnerships."
             },
             {
                 title: "Privacy Policy",
@@ -89,13 +89,13 @@ const Footer = () => {
                         <div className="flex items-center gap-3">
                             <img
                                 src="/logo.png"
-                                alt="IntelliCredit Logo"
+                                alt="Iriskredx Logo"
                                 className="w-8 h-8 object-contain"
                                 onError={(e) => {
-                                    (e.target as HTMLImageElement).src = "https://upload.wikimedia.org/wikipedia/commons/1/1f/IntelliCredit.png";
+                                    (e.target as HTMLImageElement).src = "https://upload.wikimedia.org/wikipedia/commons/1/1f/Iriskredx.png";
                                 }}
                             />
-                            <span className="font-bold text-xl tracking-tight text-forest-text">IntelliCredit</span>
+                            <span className="font-bold text-xl tracking-tight text-forest-text">Iriskredx</span>
                         </div>
                         <p className="text-olive-detail text-sm leading-relaxed max-w-sm font-medium">
                             Enterprise Credit Intelligence Platform.<br />
@@ -131,7 +131,7 @@ const Footer = () => {
 
                 <div className="flex flex-col md:flex-row justify-between items-center pt-8 md:pt-12 border-t border-forest-text/10 mt-16 md:mt-24">
                     <p className="text-xs text-olive-detail/60 uppercase tracking-[0.2em] font-bold text-center md:text-left w-full">
-                        © 2026 IntelliCredit AI. Enterprise Decision Intelligence Platform.
+                        © 2026 Iriskredx AI. Enterprise Decision Intelligence Platform.
                     </p>
                 </div>
             </div>

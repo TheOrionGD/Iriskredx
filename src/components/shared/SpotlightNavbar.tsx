@@ -90,7 +90,7 @@ export const SpotlightNavbar: React.FC = () => {
                         {user?.displayName || 'Credit Officer'}
                       </p>
                       <p className="text-[10px] text-olive-detail truncate mt-0.5">
-                        {user?.email || 'officer@intellicredit.com'}
+                        {user?.email || 'officer@iriskredx.com'}
                       </p>
                       {companyName && (
                         <p className="text-[10px] text-moss-accent font-bold uppercase tracking-wider mt-0.5">

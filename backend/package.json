@@ -1,7 +1,7 @@
 {
-  "name": "intellicredit-backend",
+  "name": "iriskredx-backend",
   "version": "1.0.0",
-  "description": "Backend for IntelliCredit Risk Engine",
+  "description": "Backend for Iriskredx Risk Engine",
   "main": "server.ts",
   "type": "module",
   "scripts": {

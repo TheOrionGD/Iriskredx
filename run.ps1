@@ -1,4 +1,4 @@
-Write-Host "Starting IntelliCredit Risk Engine..." -ForegroundColor Green
+Write-Host "Starting Iriskredx Risk Engine..." -ForegroundColor Green
 
 Write-Host "Starting Backend API Server in a new window..." -ForegroundColor Cyan
 Start-Process powershell -ArgumentList "-NoExit -Command `"cd backend; npm run dev`""

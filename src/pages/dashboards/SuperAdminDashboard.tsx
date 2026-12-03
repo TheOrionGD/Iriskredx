@@ -72,7 +72,7 @@ export const SuperAdminDashboard: React.FC = () => {
             Platform Command Centre
           </h1>
           <p className="text-olive-detail mt-1 text-sm">
-            Global view across all tenant partitions · IntelliCredit Risk Engine
+            Global view across all tenant partitions · Iriskredx Risk Engine
           </p>
         </div>
       </motion.div>
@@ -202,7 +202,7 @@ export const SuperAdminDashboard: React.FC = () => {
       >
         <div className="relative z-10">
           <div className="text-xs font-mono text-moss-accent font-bold uppercase tracking-widest mb-1">Platform SLA</div>
-          <h3 className="text-2xl font-extrabold">IntelliCredit Risk Engine v2</h3>
+          <h3 className="text-2xl font-extrabold">Iriskredx Risk Engine v2</h3>
           <p className="text-sage-bg/70 text-sm mt-1">AES-256 · SOC2 Ready · RBI Digital Lending Compliant</p>
         </div>
         <div className="flex gap-8 relative z-10">

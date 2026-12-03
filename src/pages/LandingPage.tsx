@@ -117,7 +117,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onStart }) => {
               <span className="text-moss-accent italic font-serif">Decision Intelligence</span>
             </h1>
             <p className="text-xl lg:text-2xl text-olive-detail max-w-xl mb-10 leading-relaxed font-light">
-              IntelliCredit transforms corporate lending with institutional-grade AI. Automate complex risk analysis, detect systemic signals, and drive faster, data-backed credit decisions.
+              Iriskredx transforms corporate lending with institutional-grade AI. Automate complex risk analysis, detect systemic signals, and drive faster, data-backed credit decisions.
             </p>
             <div className="flex flex-col sm:flex-row gap-5">
               <button
@@ -214,7 +214,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onStart }) => {
               </ul>
             </motion.div>
 
-            {/* The IntelliCredit Way */}
+            {/* The Iriskredx Way */}
             <motion.div
               initial={{ opacity: 0, x: 30 }}
               whileInView={{ opacity: 1, x: 0 }}
@@ -223,7 +223,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onStart }) => {
             >
               <div className="space-y-4 relative z-10">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-mono font-bold uppercase tracking-wider text-moss-accent bg-moss-accent/15 px-3 py-1 rounded-full">The IntelliCredit AI Way</span>
+                  <span className="text-xs font-mono font-bold uppercase tracking-wider text-moss-accent bg-moss-accent/15 px-3 py-1 rounded-full">The Iriskredx AI Way</span>
                   <Sparkles size={20} className="text-moss-accent" />
                 </div>
                 <h3 className="text-2xl font-bold text-sage-bg">Real-Time, Multi-Dimensional & Explainable</h3>
@@ -267,7 +267,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onStart }) => {
             Synthesizing 50+ Institutional Feeds in Real-Time
           </h2>
           <p className="text-olive-detail text-lg lg:text-xl leading-relaxed">
-            IntelliCredit is not just a reporting dashboard; it is an autonomous data ingestion pipeline. We connect directly to institutional registries and live banking rails to construct an explainable digital twin of every borrower.
+            Iriskredx is not just a reporting dashboard; it is an autonomous data ingestion pipeline. We connect directly to institutional registries and live banking rails to construct an explainable digital twin of every borrower.
           </p>
         </motion.div>
 
@@ -342,7 +342,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onStart }) => {
               An Orchestra of Specialized Quantitative ML Models
             </h2>
             <p className="text-sage-bg/70 text-lg lg:text-xl leading-relaxed">
-              Instead of relying on a opaque single score, IntelliCredit executes ten specialized neural and statistical engines in parallel. Every risk decision generates transparent SHAP feature weight attributions.
+              Instead of relying on a opaque single score, Iriskredx executes ten specialized neural and statistical engines in parallel. Every risk decision generates transparent SHAP feature weight attributions.
             </p>
           </motion.div>
 
@@ -582,7 +582,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onStart }) => {
               Ready to Transform Your Institutional Underwriting?
             </h2>
             <p className="text-olive-detail text-lg lg:text-xl leading-relaxed">
-              Join top financial institutions using IntelliCredit to drive faster, safer, and more profitable commercial lending.
+              Join top financial institutions using Iriskredx to drive faster, safer, and more profitable commercial lending.
             </p>
           </div>
 

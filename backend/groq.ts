@@ -221,7 +221,7 @@ function generateFallbackReport(companyName: string, industry: string, location:
     creditMemo: `
 # CREDIT EVALUATION MEMORANDUM
 
-**CONFIDENTIAL • INTELLICREDIT ANALYTICS GENERATED**
+**CONFIDENTIAL • IRISKREDX ANALYTICS GENERATED**
 
 ## 1. Executive Summary
 * **Borrower:** ${companyName}

@@ -13,7 +13,7 @@ export const PlatformOverview: React.FC = () => {
   useEffect(() => {
     if (location.hash) {
       const id = location.hash.replace('#', '');
-      if (['about-intellicredit', 'ai-research', 'technology-and-innovation', 'careers', 'contact', 'privacy-policy'].includes(id)) {
+      if (['about-iriskredx', 'ai-research', 'technology-and-innovation', 'careers', 'contact', 'privacy-policy'].includes(id)) {
         setActiveTab('company');
       } else {
         setActiveTab('platform');
@@ -47,7 +47,7 @@ export const PlatformOverview: React.FC = () => {
             <span className="text-olive-detail font-light">Transparent Architecture & Policies</span>
           </h1>
           <p className="text-lg lg:text-xl text-olive-detail max-w-3xl mx-auto leading-relaxed font-medium">
-            Discover the technical specifications, risk decisioning engines, security boundaries, and corporate governance practices powering IntelliCredit across financial institutions.
+            Discover the technical specifications, risk decisioning engines, security boundaries, and corporate governance practices powering Iriskredx across financial institutions.
           </p>
 
           <div className="flex justify-center gap-4 pt-6">
@@ -172,7 +172,7 @@ export const PlatformOverview: React.FC = () => {
               </div>
 
               <p className="text-olive-detail leading-relaxed text-base">
-                IntelliCredit integrates natively with India's Digital Public Infrastructure (DPI) and global financial APIs to ingest verification data with zero manual entry. Our connectors normalize unstructured PDFs, OCR scans, and direct API feeds into structured time-series data instantly.
+                Iriskredx integrates natively with India's Digital Public Infrastructure (DPI) and global financial APIs to ingest verification data with zero manual entry. Our connectors normalize unstructured PDFs, OCR scans, and direct API feeds into structured time-series data instantly.
               </p>
 
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4 pt-2 text-center font-bold text-sm">
@@ -262,14 +262,14 @@ export const PlatformOverview: React.FC = () => {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
             
-            {/* 1. About IntelliCredit */}
-            <div id="about-intellicredit" className="scroll-mt-28 bg-white/70 backdrop-blur-md rounded-3xl p-8 border border-forest-text/10 shadow-lg space-y-4">
+            {/* 1. About Iriskredx */}
+            <div id="about-iriskredx" className="scroll-mt-28 bg-white/70 backdrop-blur-md rounded-3xl p-8 border border-forest-text/10 shadow-lg space-y-4">
               <div className="flex items-center gap-3 text-moss-accent font-bold text-lg">
                 <Building2 size={24} />
-                <h3 className="text-2xl text-forest-text font-extrabold">About IntelliCredit</h3>
+                <h3 className="text-2xl text-forest-text font-extrabold">About Iriskredx</h3>
               </div>
               <p className="text-olive-detail leading-relaxed text-sm">
-                Founded by financial risk engineers and AI researchers, IntelliCredit is on a mission to modernize corporate and enterprise underwriting. We empower commercial banks, non-banking financial companies (NBFCs), and private debt funds to make credit decisions with unprecedented speed, accuracy, and institutional governance.
+                Founded by financial risk engineers and AI researchers, Iriskredx is on a mission to modernize corporate and enterprise underwriting. We empower commercial banks, non-banking financial companies (NBFCs), and private debt funds to make credit decisions with unprecedented speed, accuracy, and institutional governance.
               </p>
               <div className="pt-2 text-xs text-olive-detail font-bold space-y-1">
                 <div>HQ Location: Bengaluru & Mumbai, India</div>
@@ -298,7 +298,7 @@ export const PlatformOverview: React.FC = () => {
                 <h3 className="text-2xl text-forest-text font-extrabold">Technology & Innovation</h3>
               </div>
               <p className="text-olive-detail leading-relaxed text-sm">
-                IntelliCredit is architected from the ground up on modern, cloud-native principles. We leverage high-performance asynchronous TypeScript/Node execution engines, React 19 reactive UI interfaces, and distributed MongoDB document clustering to ensure zero downtime and horizontal scalability across financial shards.
+                Iriskredx is architected from the ground up on modern, cloud-native principles. We leverage high-performance asynchronous TypeScript/Node execution engines, React 19 reactive UI interfaces, and distributed MongoDB document clustering to ensure zero downtime and horizontal scalability across financial shards.
               </p>
             </div>
 
@@ -306,7 +306,7 @@ export const PlatformOverview: React.FC = () => {
             <div id="careers" className="scroll-mt-28 bg-white/70 backdrop-blur-md rounded-3xl p-8 border border-forest-text/10 shadow-lg space-y-4">
               <div className="flex items-center gap-3 text-moss-accent font-bold text-lg">
                 <Users size={24} />
-                <h3 className="text-2xl text-forest-text font-extrabold">Careers at IntelliCredit</h3>
+                <h3 className="text-2xl text-forest-text font-extrabold">Careers at Iriskredx</h3>
               </div>
               <p className="text-olive-detail leading-relaxed text-sm">
                 We are looking for exceptional quantitative risk analysts, senior full-stack systems architects, and machine learning engineers to join our high-impact team. If you are passionate about building the infrastructure that powers global financial institutions, explore our open positions.
@@ -334,17 +334,17 @@ export const PlatformOverview: React.FC = () => {
               <div className="bg-white/5 p-6 rounded-2xl border border-white/10 space-y-2">
                 <Mail className="text-moss-accent" size={24} />
                 <div className="font-bold text-sm">Enterprise Sales & Onboarding</div>
-                <div className="text-xs text-moss-accent font-mono">enterprise@intellicredit.ai</div>
+                <div className="text-xs text-moss-accent font-mono">enterprise@iriskredx.ai</div>
               </div>
               <div className="bg-white/5 p-6 rounded-2xl border border-white/10 space-y-2">
                 <ShieldCheck className="text-moss-accent" size={24} />
                 <div className="font-bold text-sm">Security & Compliance Office</div>
-                <div className="text-xs text-moss-accent font-mono">security@intellicredit.ai</div>
+                <div className="text-xs text-moss-accent font-mono">security@iriskredx.ai</div>
               </div>
               <div className="bg-white/5 p-6 rounded-2xl border border-white/10 space-y-2">
                 <Building2 className="text-moss-accent" size={24} />
                 <div className="font-bold text-sm">Global Headquarters</div>
-                <div className="text-xs text-sage-bg/80">IntelliCredit Tower, Financial District, Bengaluru, India</div>
+                <div className="text-xs text-sage-bg/80">Iriskredx Tower, Financial District, Bengaluru, India</div>
               </div>
             </div>
           </div>
@@ -354,7 +354,7 @@ export const PlatformOverview: React.FC = () => {
             <div className="flex items-center gap-3 border-b border-forest-text/10 pb-6">
               <FileText className="text-moss-accent" size={32} />
               <div>
-                <h3 className="text-3xl font-extrabold text-forest-text">IntelliCredit Data Protection & Privacy Policy</h3>
+                <h3 className="text-3xl font-extrabold text-forest-text">Iriskredx Data Protection & Privacy Policy</h3>
                 <span className="text-xs font-bold text-olive-detail uppercase tracking-wider">Effective Date: January 1, 2026 | Regulatory Compliance Notice</span>
               </div>
             </div>
@@ -363,7 +363,7 @@ export const PlatformOverview: React.FC = () => {
               <div>
                 <h4 className="font-bold text-forest-text text-base mb-2">1. Scope and Multi-Tenant Data Separation</h4>
                 <p>
-                  IntelliCredit operates as an enterprise software service provider (`Data Processor`) for banks and financial institutions (`Data Controllers`). Under our multi-tenant architecture, each financial organization's borrower data (`financial statements, bank statements, GST filings, PAN verification data`) is partitioned into dedicated, cryptographically isolated tenant namespaces (`x-tenant-id`). Customer records from one tenant cannot be queried, aggregated, or exposed to any other tenant on the platform.
+                  Iriskredx operates as an enterprise software service provider (`Data Processor`) for banks and financial institutions (`Data Controllers`). Under our multi-tenant architecture, each financial organization's borrower data (`financial statements, bank statements, GST filings, PAN verification data`) is partitioned into dedicated, cryptographically isolated tenant namespaces (`x-tenant-id`). Customer records from one tenant cannot be queried, aggregated, or exposed to any other tenant on the platform.
                 </p>
               </div>
 
@@ -384,14 +384,14 @@ export const PlatformOverview: React.FC = () => {
               <div>
                 <h4 className="font-bold text-forest-text text-base mb-2">4. Zero Third-Party Data Monetization</h4>
                 <p>
-                  IntelliCredit does **not** sell, trade, rent, or monetize borrower data under any circumstances. Financial data ingested through our connectors is utilized solely for generating real-time risk scores and credit appraisal memos (`CAM`) for the authorizing underwriter within that tenant workspace.
+                  Iriskredx does **not** sell, trade, rent, or monetize borrower data under any circumstances. Financial data ingested through our connectors is utilized solely for generating real-time risk scores and credit appraisal memos (`CAM`) for the authorizing underwriter within that tenant workspace.
                 </p>
               </div>
 
               <div>
                 <h4 className="font-bold text-forest-text text-base mb-2">5. Security Incident Notification Protocol</h4>
                 <p>
-                  In the event of any confirmed security event affecting a tenant partition, our Enterprise Security Office (`security@intellicredit.ai`) enforces a mandatory 24-hour incident notification protocol to the authorized `tenant_admin` and statutory regulatory authorities (`CERT-In / RBI`).
+                  In the event of any confirmed security event affecting a tenant partition, our Enterprise Security Office (`security@iriskredx.ai`) enforces a mandatory 24-hour incident notification protocol to the authorized `tenant_admin` and statutory regulatory authorities (`CERT-In / RBI`).
                 </p>
               </div>
             </div>
@@ -406,10 +406,10 @@ export const PlatformOverview: React.FC = () => {
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
           <div className="flex items-center gap-3">
             <BrainCircuit className="text-moss-accent w-6 h-6" />
-            <span className="font-bold text-lg">IntelliCredit AI Platform</span>
+            <span className="font-bold text-lg">Iriskredx AI Platform</span>
           </div>
           <div className="text-xs text-sage-bg/70">
-            © 2026 IntelliCredit AI. Enterprise Decision Intelligence & Multi-Tenant SaaS Platform. All rights reserved.
+            © 2026 Iriskredx AI. Enterprise Decision Intelligence & Multi-Tenant SaaS Platform. All rights reserved.
           </div>
           <div className="flex gap-6 text-xs font-bold text-moss-accent">
             <button onClick={() => scrollToSection('privacy-policy')} className="hover:underline">Privacy Policy</button>

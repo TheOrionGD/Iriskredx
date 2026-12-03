@@ -333,7 +333,7 @@ export const Intake: React.FC<IntakeProps> = ({ onComplete }) => {
             </div>
             <div>
               <h2 className="text-2xl font-bold mb-2">Analyzing {companyName}</h2>
-              <p className="text-olive-detail">IntelliCredit AI is processing {files.length} documents across 10 modules.</p>
+              <p className="text-olive-detail">Iriskredx AI is processing {files.length} documents across 10 modules.</p>
             </div>
           </div>
 

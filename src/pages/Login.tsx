@@ -228,7 +228,7 @@ export const Login: React.FC = () => {
           <div className="w-10 h-10 bg-white/10 rounded-xl flex items-center justify-center">
             <BrainCircuit className="text-moss-accent w-6 h-6" />
           </div>
-          <span className="text-xl font-bold tracking-tight">IntelliCredit</span>
+          <span className="text-xl font-bold tracking-tight">Iriskredx</span>
         </div>
 
         <div className="my-auto space-y-6 relative z-10 py-16">
@@ -241,7 +241,7 @@ export const Login: React.FC = () => {
         </div>
 
         <div className="relative z-10 text-xs text-sage-bg/50">
-          © 2026 IntelliCredit SaaS Platform.
+          © 2026 Iriskredx SaaS Platform.
         </div>
       </div>
 

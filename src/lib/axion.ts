@@ -1,6 +1,6 @@
 /**
  * axion.ts
- * Centralized API module for IntelliCredit frontend.
+ * Centralized API module for Iriskredx frontend.
  * Incorporates simulated endpoints for feature flags and form submissions.
  * Replace the setTimeout delays with proper fetch/axios calls for the backend.
  */

@@ -129,7 +129,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose,
               <span className="flex items-center gap-1"><span className="px-1 py-0.5 rounded border border-forest-text/20">↑↓</span> Navigate</span>
               <span className="flex items-center gap-1"><span className="px-1 py-0.5 rounded border border-forest-text/20">ENTER</span> Select</span>
             </div>
-            <span>IntelliCredit Search</span>
+            <span>Iriskredx Search</span>
           </div>
         </motion.div>
       </div>

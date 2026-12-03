@@ -29,7 +29,7 @@ function getTenantQuery(req: any, baseQuery: any = {}) {
 
 // GET /
 app.get('/', (req, res) => {
-  res.send('IntelliCredit Risk Engine API is running.');
+  res.send('Iriskredx Risk Engine API is running.');
 });
 
 // GET /api/applications

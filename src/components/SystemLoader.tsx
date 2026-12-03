@@ -66,11 +66,11 @@ export const SystemLoader: React.FC<SystemLoaderProps> = ({ onComplete }) => {
           >
             <img 
               src="/logo.png" 
-              alt="IntelliCredit Logo" 
+              alt="Iriskredx Logo" 
               className="w-24 h-24 object-contain"
               onError={(e) => {
                 // Fallback if logo is missing
-                (e.target as HTMLImageElement).src = "https://upload.wikimedia.org/wikipedia/commons/1/1f/IntelliCredit.png";
+                (e.target as HTMLImageElement).src = "https://upload.wikimedia.org/wikipedia/commons/1/1f/Iriskredx.png";
               }}
             />
           </motion.div>
@@ -78,7 +78,7 @@ export const SystemLoader: React.FC<SystemLoaderProps> = ({ onComplete }) => {
 
         {/* Initialization Text */}
         <h1 className="text-forest-text text-xl font-bold tracking-widest uppercase mb-2">
-          Initializing IntelliCredit
+          Initializing Iriskredx
         </h1>
 
         {/* Dynamic Loading Message */}

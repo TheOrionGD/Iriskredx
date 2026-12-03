@@ -28,7 +28,7 @@ export const CreditMemoPreview: React.FC<CreditMemoPreviewProps> = ({ app }) => 
       <div className="flex justify-between items-start border-b-2 border-forest-text pb-8 mb-8">
         <div>
           <h1 className="text-3xl font-bold uppercase tracking-tighter mb-2">Credit Memo</h1>
-          <p className="text-sm font-sans font-bold text-olive-detail uppercase tracking-widest">Confidential • IntelliCredit AI Generated</p>
+          <p className="text-sm font-sans font-bold text-olive-detail uppercase tracking-widest">Confidential • Iriskredx AI Generated</p>
         </div>
         <div className="text-right font-sans">
           <p className="text-sm font-bold">Date: {new Date().toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' })}</p>

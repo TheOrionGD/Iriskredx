@@ -67,10 +67,10 @@ export const SpotlightModal: React.FC<SpotlightModalProps> = ({ isOpen, onClose,
     { title: 'Financial Data Connectors', path: '/platform-overview#financial-data-connectors', icon: Database, desc: '60+ Institutional APIs: GSTN, Account Aggregator, MCA 21' },
     { title: 'Compliance & Audit Monitoring', path: '/platform-overview#compliance-and-audit-monitoring', icon: CheckSquare, desc: 'Immutable cryptographic lineage and RBI digital lending rules' },
     { title: 'Enterprise Security Architecture', path: '/platform-overview#enterprise-security', icon: Lock, desc: 'Strict multi-tenant isolation, AES-256, and RBAC guards' },
-    { title: 'About IntelliCredit', path: '/platform-overview#about-intellicredit', icon: Building2, desc: 'Transforming corporate and commercial credit analysis' },
+    { title: 'About Iriskredx', path: '/platform-overview#about-iriskredx', icon: Building2, desc: 'Transforming corporate and commercial credit analysis' },
     { title: 'AI Research & Labs', path: '/platform-overview#ai-research', icon: Activity, desc: 'Breakthroughs in Explainable AI and synthetic stress testing' },
     { title: 'Technology & Innovation', path: '/platform-overview#technology-and-innovation', icon: Cpu, desc: 'Cloud-native asynchronous microservices and document clustering' },
-    { title: 'Careers at IntelliCredit', path: '/platform-overview#careers', icon: User, desc: 'Open quantitative modeler and principal engineering roles' },
+    { title: 'Careers at Iriskredx', path: '/platform-overview#careers', icon: User, desc: 'Open quantitative modeler and principal engineering roles' },
     { title: 'Contact Enterprise Sales & Support', path: '/platform-overview#contact', icon: Bell, desc: 'Connect with security, compliance, and institutional onboarding' },
     { title: 'Privacy Policy & Data Protection', path: '/platform-overview#privacy-policy', icon: Search, desc: 'Strict data partitioning, statutory retention, zero monetization' },
     { title: 'Loan Portfolio', path: '/dashboard/loan-portfolio', icon: Building2, desc: 'Manage and monitor borrower applications' },
@@ -302,7 +302,7 @@ export const SpotlightModal: React.FC<SpotlightModalProps> = ({ isOpen, onClose,
               <span className="flex items-center gap-1"><span className="px-1 py-0.5 rounded border border-forest-text/20">↑↓</span> Navigate</span>
               <span className="flex items-center gap-1"><span className="px-1 py-0.5 rounded border border-forest-text/20">ENTER</span> Select</span>
             </div>
-            <span>IntelliCredit Spotlight Navigation</span>
+            <span>Iriskredx Spotlight Navigation</span>
           </div>
         </motion.div>
       </div>

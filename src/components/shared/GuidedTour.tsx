@@ -4,7 +4,7 @@ import { X, ChevronRight, BrainCircuit, CheckCircle2 } from 'lucide-react';
 
 const tourSteps = [
   {
-    title: "Welcome to IntelliCredit",
+    title: "Welcome to Iriskredx",
     content: "Let's take a quick tour of how to use our AI-powered credit intelligence platform.",
     icon: BrainCircuit
   },

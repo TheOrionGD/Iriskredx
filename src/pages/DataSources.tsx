@@ -64,7 +64,7 @@ export const DataSources: React.FC = () => {
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <h1 className="text-3xl font-bold mb-2">Intelligence Sources</h1>
-          <p className="text-olive-detail">The data points analyzed by IntelliCredit AI modules.</p>
+          <p className="text-olive-detail">The data points analyzed by Iriskredx AI modules.</p>
         </div>
         <div className="flex items-center gap-2 bg-white/40 border border-forest-text/10 rounded-xl px-4 py-2">
           <Database size={18} className="text-olive-detail" />

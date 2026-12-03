@@ -1,7 +1,7 @@
 ----------------------------------------
 
-https://intellicredit.vercel.app/
-https://intellicredit-backend.onrender.com/
+https://iriskredx.vercel.app/
+https://iriskredx-backend.onrender.com/
 
 [](https://github.com/Girijesh26)
 [](https://github.com/TheOrionGD)
@@ -9,9 +9,9 @@ https://intellicredit-backend.onrender.com/
 
 ----------------------------------------
 
-IntelliCredit is an institutional-grade, multi-tenant AI-powered credit risk intelligence platform designed to replace manual credit underwriting workflows with a real-time, explainable, and secure decisioning system.
+Iriskredx is an institutional-grade, multi-tenant AI-powered credit risk intelligence platform designed to replace manual credit underwriting workflows with a real-time, explainable, and secure decisioning system.
 
-The platform connects directly to Account Aggregator networks, GSTN filing portals, MCA-21 registries, and public litigation databases. Using ten parallel quantitative machine learning models and SHAP (SHapley Additive exPlanations) feature attributions, IntelliCredit evaluates multi-crore corporate credit proposals in under 1.2 seconds, outputting audit-ready decision memos.
+The platform connects directly to Account Aggregator networks, GSTN filing portals, MCA-21 registries, and public litigation databases. Using ten parallel quantitative machine learning models and SHAP (SHapley Additive exPlanations) feature attributions, Iriskredx evaluates multi-crore corporate credit proposals in under 1.2 seconds, outputting audit-ready decision memos.
 
 ----------------------------------------
 
@@ -41,7 +41,7 @@ TABLE OF CONTENTS
 SYSTEM ARCHITECTURE
 ===================
 
-The IntelliCredit platform is built on a decoupled, three-tier service architecture optimized for zero-trust data access, high concurrent throughput, and auditable AI execution.
+The Iriskredx platform is built on a decoupled, three-tier service architecture optimized for zero-trust data access, high concurrent throughput, and auditable AI execution.
 
 ``
 ┌────────────────────────────────────────────────────────────────────────┐
@@ -311,7 +311,7 @@ The following default users are provisioned in both Firebase Auth and MongoDB:
 THE 10 QUANTITATIVE AI RISK ENGINES
 ===================================
 
-IntelliCredit executes ten specialized machine learning models and analytical routines in parallel on every application proposal. Rather than producing a single credit score, the platform provides multidimensional audit traces.
+Iriskredx executes ten specialized machine learning models and analytical routines in parallel on every application proposal. Rather than producing a single credit score, the platform provides multidimensional audit traces.
 
 1. CASH FLOW & LIQUIDITY ENGINE
 ===============================
@@ -378,7 +378,7 @@ $$\text{RAROC} = \frac{\text{Revenues} - \text{Expenses} - \text{Expected Loss}}
 AUTONOMOUS INGESTION & ANALYSIS PIPELINE
 ========================================
 
-The IntelliCredit ingestion pipeline processes raw files into credit metrics via a continuous, stateful workflow:
+The Iriskredx ingestion pipeline processes raw files into credit metrics via a continuous, stateful workflow:
 
 `
                   ┌──────────────────────┐
@@ -422,7 +422,7 @@ The IntelliCredit ingestion pipeline processes raw files into credit metrics via
 ROLE-BASED DASHBOARD SPECIFICATIONS
 ===================================
 
-IntelliCredit provides customized workspaces tailored to each user's organizational role, ensuring appropriate access controls and workflow focus.
+Iriskredx provides customized workspaces tailored to each user's organizational role, ensuring appropriate access controls and workflow focus.
 
 1. PLATFORM SUPER ADMIN DASHBOARD (/DASHBOARD/SUPER-ADMIN)
 ============================================================
@@ -457,7 +457,7 @@ The intake and tracking dashboard for credit officers:
 SPOTLIGHT NAVIGATION INTERFACE
 ==============================
 
-IntelliCredit uses an overlay navigation paradigm: Spotlight Navigation. Traditional UI components like navigation bars and sidebars are excluded.
+Iriskredx uses an overlay navigation paradigm: Spotlight Navigation. Traditional UI components like navigation bars and sidebars are excluded.
 
 `
                   ┌─────────────────────────────────────┐
@@ -638,7 +638,7 @@ Records final approval or rejection with pricing parameters.
 DATABASE ARCHITECTURE & INDEXES
 ===============================
 
-IntelliCredit uses MongoDB for system state and transaction logging. Collections are partitioned using tenant keys to ensure data isolation.
+Iriskredx uses MongoDB for system state and transaction logging. Collections are partitioned using tenant keys to ensure data isolation.
 
 COLLECTION SCHEMA DEFINITIONS
 =============================
@@ -739,7 +739,7 @@ db.audit_logs.createIndex({ "tenantId": 1, "timestamp": -1 });
 UI/UX DESIGN SYSTEM & THEME TOKENS
 ==================================
 
-IntelliCredit uses a custom color palette tailored for financial risk interfaces. The styling uses a calm beige background offset by deep forest green structural elements and moss green active indicators.
+Iriskredx uses a custom color palette tailored for financial risk interfaces. The styling uses a calm beige background offset by deep forest green structural elements and moss green active indicators.
 
 TAILWIND COLOR CUSTOMIZATION
 ============================
@@ -774,8 +774,8 @@ Follow these steps to run the application tier and client tier locally:
 1. CLONE THE REPOSITORY
 =======================
 `bash
-git clone https://github.com/TheOrionGD/IntelliCredit-RiskEngine.git
-cd IntelliCredit-RiskEngine
+git clone https://github.com/TheOrionGD/Iriskredx.git
+cd Iriskredx
 `
 
 2. INSTALL PROJECT DEPENDENCIES
@@ -823,7 +823,7 @@ Create a ecosystem.config.js file:
 `javascript
 module.exports = {
   apps: [{
-    name: 'intellicredit-api',
+    name: 'iriskredx-api',
     script: './server.ts',
     interpreter: 'npx',
     interpreter_args: 'tsx',
@@ -987,11 +987,11 @@ DEVELOPER STORY & JOURNEY
 
 WHY WE BUILT IT
 ===============
-Corporate credit analysis is often slow and manual. Analysts frequently spend weeks pulling together data from bank statements, GST filings, and legal records. IntelliCredit was built to automate this data aggregation and risk scoring, providing explainable metrics in real time.
+Corporate credit analysis is often slow and manual. Analysts frequently spend weeks pulling together data from bank statements, GST filings, and legal records. Iriskredx was built to automate this data aggregation and risk scoring, providing explainable metrics in real time.
 
 WHO WE ARE
 ==========
-IntelliCredit is developed by Team Swizztek, a group of computer science engineers focused on building intelligent financial systems:
+Iriskredx is developed by Team Swizztek, a group of computer science engineers focused on building intelligent financial systems:
 
 * Girijesh R — AI/ML Engineering  
   [](https://github.com/Girijesh26)
@@ -1019,7 +1019,7 @@ FUTURE ROADMAP
 
 DEVELOPER MESSAGE
 =================
-We built IntelliCredit to modernize institutional credit analysis. By automating repetitive tasks, analysts can focus their time on evaluating risk and structuring complex proposals.
+We built Iriskredx to modernize institutional credit analysis. By automating repetitive tasks, analysts can focus their time on evaluating risk and structuring complex proposals.
 
 ----------------------------------------
 
@@ -1079,10 +1079,10 @@ copies or substantial portions of the Software.
 
 ----------------------------------------
 
-INTELLICREDIT RISK ENGINE — TENANT & USER PROVISIONING SPECIFICATION
+IRISKREDX RISK ENGINE — TENANT & USER PROVISIONING SPECIFICATION
 ====================================================================
 
-This document details the configuration specification for establishing the multi-tenant architecture on IntelliCredit Risk Engine developed by team Swiztek. 
+This document details the configuration specification for establishing the multi-tenant architecture on Iriskredx Risk Engine developed by team Swiztek. 
 
 It outlines the predefined identities, user accounts, database schemas, and Firebase configurations required to model the system provider context (Swiztek) and the client tenant context (SSR Industries).
 
@@ -1250,13 +1250,13 @@ This partition logic ensures client data isolation across the entire platform.
 
 ----
 
-To deploy the IntelliCredit Risk Engine backend on Render, you should set it up as a Web Service. Here are the exact configurations and settings to apply in the Render dashboard:
+To deploy the Iriskredx Risk Engine backend on Render, you should set it up as a Web Service. Here are the exact configurations and settings to apply in the Render dashboard:
 
 1. CREATE A NEW WEB SERVICE
 ===========================
 1. Log in to Render.
 2. Click New + and select Web Service.
-3. Connect your GitHub repository (TheOrionGD/IntelliCredit-RiskEngine).
+3. Connect your GitHub repository (TheOrionGD/Iriskredx).
 
 2. CONFIGURE SERVICE SETTINGS
 =============================
@@ -1264,7 +1264,7 @@ Under the settings form, configure the following values:
 
 | Field | Configuration Value |
 | :--- | :--- |
-| Name | intellicredit-backend |
+| Name | iriskredx-backend |
 | Language / Runtime | Node |
 | Branch | main |
 | Region | Select a region close to your MongoDB database (e.g., Singapore or Oregon) |
@@ -1290,7 +1290,7 @@ Scroll down to the Environment Variables section and add the following keys from
 TENANT & USER ONBOARDING FLOW ARCHITECTURE
 ==========================================
 
-This document describes the step-by-step architectural workflow for onboarding new tenants and users within the IntelliCredit Risk Engine developed by Swiztek. 
+This document describes the step-by-step architectural workflow for onboarding new tenants and users within the Iriskredx Risk Engine developed by Swiztek. 
 
 Specifically, it details the two-stage onboarding synchronization sequence:
 1. Firebase Account Creation (generating the primary authentication node).
@@ -1441,7 +1441,7 @@ When the onboarded user logs in:
 FIREBASE AUTH & MONGODB INTEGRATION ARCHITECTURE
 ================================================
 
-This document explains the synchronization flow between Firebase Authentication and MongoDB inside the IntelliCredit Risk Engine developed by Swiztek.
+This document explains the synchronization flow between Firebase Authentication and MongoDB inside the Iriskredx Risk Engine developed by Swiztek.
 
 ----------------------------------------
 
